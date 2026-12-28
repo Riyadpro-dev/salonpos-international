@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marina Glow Salon &amp; Spa — SalonPOS (UAE)</title>
+<style>
+:root{--navy:#0a1628;--navy2:#12315e;--champ:#c9a86a;--champ2:#e8d5ae;--bg:#f4f6f9;--card:#fff;--ink:#0a1628;--mut:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body.pos-on{padding-bottom:118px}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:40;background:rgba(244,246,249,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1180px;margin:auto;padding:10px 14px 10px}
+.toprow{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:40px;height:40px;flex:none;border-radius:13px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--champ2);display:grid;place-items:center;font-weight:900;font-size:14px;letter-spacing:.04em;box-shadow:0 8px 20px rgba(10,22,40,.25)}
+.hname{flex:1;min-width:0}
+.hname b{display:block;font-size:15.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hname small{display:block;color:var(--mut);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{flex:none;background:var(--navy);color:var(--champ2);font-size:10px;font-weight:900;letter-spacing:.14em;padding:6px 9px;border-radius:999px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 13px;min-height:44px;border-radius:999px;font-weight:700;font-size:13px}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 6px 16px rgba(10,22,40,.22)}
+main{max-width:1180px;margin:auto;padding:14px}
+.view{display:none}.view.on{display:block}
+/* fintech balance card */
+.balance{position:relative;overflow:hidden;border-radius:26px;color:#fff;padding:22px 20px 14px;background:linear-gradient(128deg,#071120 0%,var(--navy) 38%,var(--navy2) 72%,#1d4e6e 100%);box-shadow:0 24px 48px rgba(10,22,40,.32)}
+.balance:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-90px;top:-130px;background:radial-gradient(circle,rgba(201,168,106,.5),rgba(201,168,106,0) 68%)}
+.balance:after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;left:-80px;bottom:-120px;background:radial-gradient(circle,rgba(56,130,190,.45),rgba(56,130,190,0) 68%)}
+.balance>*{position:relative;z-index:1}
+.bal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bal-top small{letter-spacing:.16em;text-transform:uppercase;font-size:10.5px;font-weight:800;color:var(--champ2)}
+.live{font-size:11px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:5px 9px;border-radius:999px;white-space:nowrap}
+.bal-amt{font-size:clamp(38px,10vw,58px);font-weight:900;letter-spacing:-.035em;line-height:1.05;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.bal-sub{font-size:13px;color:rgba(255,255,255,.78)}
+.bal-sub b{color:var(--champ2)}
+#chart{width:100%;height:auto;display:block;margin-top:10px}
+.chart-days{display:flex;justify-content:space-between;font-size:10.5px;color:rgba(255,255,255,.62);font-weight:700;padding:2px 2px 6px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 12px;min-width:0}
+.stat small{display:block;color:var(--mut);font-size:9.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.stat b{display:block;font-size:clamp(15px,4.6vw,24px);letter-spacing:-.02em;margin-top:5px;line-height:1.18;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--mut)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px}
+.panel h2{font-size:20px;letter-spacing:-.02em}
+.hint{color:var(--mut);font-size:13.5px;line-height:1.55;margin:5px 0 10px}
+.tx{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.tx:last-child{border-bottom:0}
+.avatar{width:44px;height:44px;flex:none;border-radius:14px;background:var(--navy);color:var(--champ2);display:grid;place-items:center;font-weight:900;font-size:14px}
+.tx .mid{flex:1;min-width:0}.tx .mid b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .mid span{color:var(--mut);font-size:12.5px}
+.tx .amt{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tx .amt small{display:block;text-align:right;color:var(--mut);font-weight:700;font-size:11px}
+.splitrow{display:grid;grid-template-columns:104px 1fr 96px;gap:10px;align-items:center;padding:9px 0;font-size:13px}
+.splitrow b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:10px;background:#edf1f6;border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--navy2),var(--champ))}
+/* POS */
+.posgrid{display:grid;gap:14px}
+.svcgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.svc{text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;min-height:118px;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:transform .08s,border-color .15s}
+.svc:active{transform:scale(.97)}
+.svc .ic{width:38px;height:38px;border-radius:12px;background:var(--navy);color:var(--champ2);display:grid;place-items:center;font-weight:900}
+.svc b{font-size:14.5px;line-height:1.3;flex:1}
+.price{align-self:flex-start;background:linear-gradient(120deg,var(--champ),var(--champ2));color:var(--navy);font-weight:900;font-size:13.5px;padding:6px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.bill{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.bill h2{font-size:20px;letter-spacing:-.02em}
+label{font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:block;margin:15px 0 7px}
+input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);font-size:16px;min-height:48px}
+.line{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.line .nm{flex:1;min-width:0}.line .nm b{display:block;font-size:14px}.line .nm span{color:var(--mut);font-size:12px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:18px;color:var(--ink)}
+.line .amt{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{color:var(--mut);padding:20px 0;text-align:center;line-height:1.55;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 15px;min-height:44px;border-radius:999px;font-weight:750;font-size:14px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.totals{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:14px;color:var(--mut)}
+.trow b{color:var(--ink);font-variant-numeric:tabular-nums}
+.grand{font-size:30px;font-weight:900;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.btn{background:linear-gradient(120deg,var(--champ),#b8934f);color:var(--navy);border:0;border-radius:999px;padding:0 22px;min-height:50px;font-weight:900;font-size:15px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{min-height:44px;padding:0 16px;font-size:13.5px}
+.btn.done{background:var(--navy);color:var(--champ2)}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:720px;margin:auto;background:rgba(10,22,40,.94);backdrop-filter:blur(14px);color:#fff;border-radius:22px;padding:12px 12px 12px 18px;display:none;align-items:center;gap:14px;box-shadow:0 22px 44px rgba(10,22,40,.4)}
+.bar.show{display:flex}
+.bar small{display:block;color:rgba(255,255,255,.65);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.bar .bt{font-size:23px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .btn{margin-left:auto;flex:none}
+/* lists */
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row b{display:block}.row .sub{color:var(--mut);font-size:13px}
+.pill{background:#f3ead6;color:#7a5f27;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:900;white-space:nowrap}
+.pill.ok{background:#e8eef6;color:var(--navy2)}
+.amt2{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.time{font-weight:900;background:var(--navy);color:#fff;border-radius:11px;padding:8px 10px;font-variant-numeric:tabular-nums;flex:none}
+.modal{position:fixed;inset:0;background:rgba(7,17,32,.62);backdrop-filter:blur(4px);z-index:70;display:none;place-items:center;padding:14px}
+.modal.on{display:grid}
+.receipt{background:#fff;color:var(--ink);width:100%;max-width:430px;border-radius:26px;padding:24px;max-height:90dvh;overflow:auto}
+.receipt h2{text-align:center;font-size:20px}
+.receipt .c{text-align:center;color:var(--mut);font-size:13px;margin:5px 0 14px;line-height:1.55}
+.rrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+footer{max-width:1180px;margin:auto;padding:10px 16px 34px;color:var(--mut);font-size:12.5px;line-height:1.65}
+@media(min-width:760px){.svcgrid{grid-template-columns:repeat(3,1fr)}.balance{padding:30px 30px 18px}}
+@media(min-width:1020px){.posgrid{grid-template-columns:1.55fr 1fr;align-items:start}.bill{position:sticky;top:150px}.dashgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}.dashgrid .panel{margin-top:0}}
+@media(max-width:400px){.splitrow{grid-template-columns:88px 1fr 84px;font-size:12px}.stat{padding:11px 9px}.tab{padding:0 11px;font-size:12.5px}}
+</style></head>
+<body>
+<header><div class="hwrap">
+ <div class="toprow"><div class="logo">MG</div>
+  <div class="hname"><b>Marina Glow Salon &amp; Spa</b><small>Dubai Marina · UAE · SalonPOS</small></div>
+  <span class="badge">AED</span></div>
+ <nav id="tabs" aria-label="Sections"></nav>
+</div></header>
+<main>
+<section class="view" id="v-dashboard">
+ <div class="balance">
+  <div class="bal-top"><small>Today's sales</small><span class="live" id="balCust"></span></div>
+  <div class="bal-amt" id="dSales"></div>
+  <p class="bal-sub"><b>Glow Facial</b> top · due <b id="balDue"></b></p>
+  <svg id="chart" viewBox="0 0 640 150" role="img" aria-label="This weekly sales chart"></svg>
+  <div class="chart-days"><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Today</span></div>
+ </div>
+ <div class="statrow">
+  <div class="stat"><small>Customers</small><b id="dCust"></b><span>today</span></div>
+  <div class="stat"><small>Package due · AED</small><b id="dDue"></b><span>to collect</span></div>
+  <div class="stat"><small>Top service</small><b>Glow Facial</b><span>most booked</span></div>
+ </div>
+ <div class="dashgrid">
+  <div class="panel"><h2>Recent activity</h2><p class="hint">Latest sales, newest first — checkout in POS adds here instantly.</p><div id="activity"></div></div>
+  <div class="panel"><h2>Payment split</h2><p class="hint">Today by method — the same split you close the day with.</p><div id="dashSplit"></div></div>
+ </div>
+</section>
+
+<section class="view" id="v-pos"><div class="posgrid">
+ <div><div class="svcgrid" id="svcGrid"></div>
+  <p class="hint" style="margin-top:12px">Prices in AED. Tap a service to add it to the bill.</p></div>
+ <div class="bill"><h2>Current bill</h2>
+  <label for="custName">Customer name</label><input id="custName" value="Walk-in customer">
+  <label for="staffSel">Staff</label><select id="staffSel"></select>
+  <div id="billLines"></div>
+  <label>Discount</label><div class="chips" id="discChips"></div>
+  <label>Payment method</label><div class="chips" id="payChips"></div>
+  <div class="totals">
+   <div class="trow"><span>Subtotal</span><b id="tSub"></b></div>
+   <div class="trow"><span>Discount</span><b id="tDisc"></b></div>
+   <div class="trow"><span style="color:var(--ink);font-weight:800">Total</span><span class="grand" id="tGrand"></span></div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+   <button class="btn ghost" id="clearBtn">New bill</button>
+  </div>
+ </div>
+</div></section>
+
+<section class="view" id="v-bookings"><div class="panel" style="margin-top:0">
+ <h2>Bookings today</h2>
+ <p class="hint">The customer picks a slot, then the salon confirms by WhatsApp or phone — nothing is promised to the customer before you confirm. Tap to toggle.</p>
+ <div id="apptList"></div></div></section>
+
+<section class="view" id="v-customers"><div class="panel" style="margin-top:0">
+ <h2>Customers &amp; packages</h2><p class="hint">Sessions left and balances due, visible before the customer sits down.</p>
+ <input id="custSearch" placeholder="Search customer…" aria-label="Search customer">
+ <div id="custList"></div></div></section>
+
+<section class="view" id="v-staff"><div class="panel" style="margin-top:0">
+ <h2>Staff commission</h2><p class="hint">Commission builds up from each bill, so payday is a printout — not an argument.</p>
+ <div id="staffList"></div></div></section>
+
+<section class="view" id="v-closing"><div class="panel" style="margin-top:0">
+ <h2>Daily closing</h2><p class="hint">Count the drawer against each payment method, then close the day.</p>
+ <div id="closeList"></div>
+ <div class="row"><b>Day total</b><span class="amt2" id="closeTotal"></span></div>
+ <div class="row"><span class="sub">Expenses added</span><span class="amt2" id="expTotal"></span></div>
+ <div class="row"><b>Net after expenses</b><span class="amt2" id="netTotal"></span></div>
+ <label>Add an expense</label>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="expName" placeholder="e.g. Colour stock" style="flex:2;min-width:160px">
+ <input id="expAmt" type="number" min="0" placeholder="AED" style="flex:1;min-width:110px">
+ <button class="btn small" id="expBtn">Add</button></div>
+ <div id="expList"></div></div></section>
+
+<section class="view" id="v-reports"><div class="panel" style="margin-top:0">
+ <h2>Reports</h2><p class="hint">This week's sales. Export keeps the salon's data in the salon's hands.</p>
+ <div id="weekBars"></div>
+ <div style="margin-top:18px"><button class="btn" id="csvBtn">Export CSV</button></div>
+</div></section>
+</main>
+<footer>Marina Glow Salon &amp; Spa, Dubai Marina. Names, prices and totals shown illustrate a salon day in the UAE. Card and wallet payments are recorded here; taking the payment stays with the salon's own terminal or account.</footer>
+
+<div class="bar" id="stickyBar"><div><small>Bill total</small><span class="bt" id="barTotal"></span></div>
+<button class="btn" id="barCheckout">Checkout →</button></div>
+
+<div class="modal" id="modal"><div class="receipt">
+ <h2>Marina Glow Salon &amp; Spa</h2><p class="c">Dubai Marina, UAE<br>Receipt · <span id="rMeta"></span></p>
+ <div id="rLines"></div>
+ <div class="rrow"><span>Discount</span><b id="rDisc"></b></div>
+ <div class="rrow"><b>Total paid</b><span class="amt2" id="rTotal" style="font-size:22px"></span></div>
+ <p class="c" id="rPay" style="margin-top:12px"></p>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+  <button class="btn" id="rNew">New bill</button>
+  <button class="btn ghost" id="rClose">Close</button></div>
+</div></div>
+
+<script>
+const C={"cur":"AED","dec":2,"payments":["Cash","Card","Apple Pay","Bank transfer"],
+"services":[["Signature Haircut",140],["Hair Colour",420],["Keratin Treatment",750],["Glow Facial",320],["Manicure + Pedicure",210],["Bridal Package",999],["Hair Spa Ritual",260],["Brow Shaping",90]],
+"today":6189,"customers_today":29,"due":1420,"closing":[2210,2689,840,450],
+"week":[4520,4980,4710,5340,5890,6720,6189],
+"clients":[["Mariam A.","+971 5• ••• 4410","Bridal Glow · 3 sessions left",500],["Elena V.","+971 5• ••• 2087","Facial Plan · 6 sessions left",0],["Ananya P.","+971 5• ••• 9931","Hair Spa · 2 sessions left",260],["Fatima H.","+971 5• ••• 5520","No package",0]],
+"staff":[["Aisha",2640,10],["Olga",2099,10],["Kavya",1450,8]],
+"appts":[["10:30","Mariam A.","Bridal trial","Aisha"],["12:30","Elena V.","Glow Facial","Olga"],["15:00","Ananya P.","Hair Spa Ritual","Kavya"],["17:30","Fatima H.","Hair Colour","Aisha"]]};
+const fmt=n=>C.cur+" "+Number(n).toLocaleString("en-US",{minimumFractionDigits:C.dec,maximumFractionDigits:C.dec});
+const $=id=>document.getElementById(id);
+let cart=new Map(),discount=0,payment=C.payments[0],today=C.today,closing=[...C.closing],custToday=C.customers_today;
+let staff=C.staff.map(s=>[...s]),expenses=[];
+let activity=[["Elena V.","Glow Facial · Olga","Card",320],["Fatima H.","Hair Colour · Aisha","Apple Pay",420],["Ananya P.","Hair Spa Ritual · Kavya","Cash",260],["Mariam A.","Bridal Package · Aisha","Bank transfer",999]];
+const TABS=[["dashboard","Dashboard"],["pos","POS"],["bookings","Bookings"],["customers","Customers"],["staff","Staff"],["closing","Closing"],["reports","Reports"]];
+$("tabs").innerHTML=TABS.map(([k,t])=>`<button class="tab" data-tab="${k}">${t}</button>`).join("");
+function show(k){if(!TABS.some(t=>t[0]===k))k="dashboard";
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+k));
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.tab===k));
+ $("stickyBar").classList.toggle("show",k==="pos");
+ document.body.classList.toggle("pos-on",k==="pos");
+ window.scrollTo(0,0);}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>show(t.dataset.tab));
+
+function chart(){const el=$("chart"),W=Math.max(el.clientWidth||640,280),H=Math.min(190,Math.max(104,Math.round(W*.32)));
+ el.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ const w=[...C.week];w[6]=today;const mx=Math.max(...w)*1.06,mn=Math.min(...w)*.8;
+ const pts=w.map((v,i)=>[12+i*((W-24)/6),H-16-((v-mn)/(mx-mn))*(H-42)]);
+ const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+ const grid=[.25,.55,.85].map(f=>`<line x1="0" x2="${W}" y1="${H*f}" y2="${H*f}" stroke="rgba(255,255,255,.09)" stroke-width="1"/>`).join("");
+ el.innerHTML=`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#c9a86a" stop-opacity=".55"/><stop offset="1" stop-color="#c9a86a" stop-opacity="0"/></linearGradient></defs>
+  ${grid}<path d="${line} L${W-12},${H} L12,${H} Z" fill="url(#ag)"/>
+  <path d="${line}" fill="none" stroke="#e8d5ae" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===6?6:4}" fill="${i===6?"#fff":"#c9a86a"}" stroke="#0a1628" stroke-width="2"/>`).join("")}`;}
+window.addEventListener("resize",chart);
+function splitHTML(){const mx=Math.max(...closing,1);
+ return C.payments.map((p,i)=>`<div class="splitrow"><span>${p}</span><div class="track"><div class="fill" style="width:${Math.round(closing[i]/mx*100)}%"></div></div><b>${fmt(closing[i])}</b></div>`).join("");}
+function renderDash(){$("dSales").textContent=fmt(today);$("dCust").textContent=custToday;
+ $("dDue").textContent=C.due.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});$("balDue").textContent=fmt(C.due);
+ $("balCust").textContent=custToday+" customers";$("dashSplit").innerHTML=splitHTML();chart();
+ $("activity").innerHTML=activity.slice(0,6).map(a=>`<div class="tx"><div class="avatar">${a[0][0]}</div>
+  <div class="mid"><b>${a[0]}</b><span>${a[1]}</span></div>
+  <div class="amt">+ ${fmt(a[3])}<small>${a[2]}</small></div></div>`).join("");}
+function renderClosing(){$("closeList").innerHTML=C.payments.map((p,i)=>
+  `<div class="row"><b>${p}</b><span class="amt2">${fmt(closing[i])}</span></div>`).join("");
+ const total=closing.reduce((a,b)=>a+b,0),exp=expenses.reduce((a,e)=>a+e[1],0);
+ $("closeTotal").textContent=fmt(total);$("expTotal").textContent="− "+fmt(exp);
+ $("netTotal").textContent=fmt(total-exp);
+ $("expList").innerHTML=expenses.map(e=>`<div class="row"><span class="sub">${e[0]}</span><b>− ${fmt(e[1])}</b></div>`).join("");}
+function renderStaff(){$("staffList").innerHTML=staff.map(s=>`<div class="tx"><div class="avatar">${s[0][0]}</div>
+ <div class="mid"><b>${s[0]}</b><span>Sales today ${fmt(s[1])} · ${s[2]}% commission</span></div>
+ <div class="amt">${fmt(s[1]*s[2]/100)}<small>commission</small></div></div>`).join("");}
+
+/* POS */
+$("svcGrid").innerHTML=C.services.map(([n,p],i)=>`<button class="svc" data-svc="${i}"><span class="ic">${n[0]}</span><b>${n}</b><span class="price">${fmt(p)}</span></button>`).join("");
+document.querySelectorAll("[data-svc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.svc;cart.set(i,(cart.get(i)||0)+1);renderBill();});
+$("staffSel").innerHTML=C.staff.map(s=>`<option>${s[0]}</option>`).join("");
+$("discChips").innerHTML=[0,5,10,15].map(d=>`<button class="chip${d===0?" on":""}" data-disc="${d}">${d}%</button>`).join("");
+document.querySelectorAll("[data-disc]").forEach(b=>b.onclick=()=>{discount=+b.dataset.disc;
+ document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x===b));renderBill();});
+$("payChips").innerHTML=C.payments.map((p,i)=>`<button class="chip${i===0?" on":""}" data-pay="${p}">${p}</button>`).join("");
+document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{payment=b.dataset.pay;
+ document.querySelectorAll("[data-pay]").forEach(x=>x.classList.toggle("on",x===b));});
+function totals(){let sub=0;cart.forEach((q,i)=>sub+=C.services[i][1]*q);
+ const disc=sub*discount/100;return{sub,disc,grand:sub-disc};}
+function renderBill(){const box=$("billLines");
+ box.innerHTML=!cart.size?'<div class="empty">No services yet.<br>Tap a service to start the bill.</div>'
+ :[...cart.entries()].map(([i,q])=>`<div class="line"><div class="nm"><b>${C.services[i][0]}</b><span>${fmt(C.services[i][1])} each</span></div>
+  <div class="qty"><button data-dec="${i}" aria-label="less">−</button><b>${q}</b><button data-inc="${i}" aria-label="more">+</button></div>
+  <span class="amt">${fmt(C.services[i][1]*q)}</span></div>`).join("");
+ document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.inc;cart.set(i,cart.get(i)+1);renderBill();});
+ document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dec;const q=cart.get(i)-1;q<=0?cart.delete(i):cart.set(i,q);renderBill();});
+ const t=totals();$("tSub").textContent=fmt(t.sub);$("tDisc").textContent="− "+fmt(t.disc);
+ $("tGrand").textContent=fmt(t.grand);$("barTotal").textContent=fmt(t.grand);}
+function clearBill(){cart.clear();discount=0;
+ document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x.dataset.disc==="0"));renderBill();}
+$("clearBtn").onclick=clearBill;
+function openReceipt(countIt){const t=totals();
+ $("rMeta").textContent=$("custName").value+" · served by "+$("staffSel").value;
+ $("rLines").innerHTML=[...cart.entries()].map(([i,q])=>`<div class="rrow"><span>${C.services[i][0]} × ${q}</span><b>${fmt(C.services[i][1]*q)}</b></div>`).join("");
+ $("rDisc").textContent="− "+fmt(t.disc);$("rTotal").textContent=fmt(t.grand);
+ $("rPay").textContent="Paid by "+payment+" · Thank you for visiting";
+ if(countIt){today+=t.grand;custToday+=1;closing[C.payments.indexOf(payment)]+=t.grand;
+  const si=staff.findIndex(s=>s[0]===$("staffSel").value);if(si>-1)staff[si][1]+=t.grand;
+  const names=[...cart.keys()].map(i=>C.services[i][0]).join(", ");
+  activity.unshift([$("custName").value||"Walk-in customer",names+" · "+$("staffSel").value,payment,t.grand]);
+  renderDash();renderClosing();renderStaff();}
+ $("modal").classList.add("on");}
+function checkout(){if(!cart.size){alert("Add a service first — tap any service tile.");return;}openReceipt(true);}
+$("barCheckout").onclick=checkout;
+$("rClose").onclick=()=>$("modal").classList.remove("on");
+$("rNew").onclick=()=>{$("modal").classList.remove("on");clearBill();};
+
+/* bookings toggle */
+$("apptList").innerHTML=C.appts.map((a,i)=>`<div class="row"><span class="time">${a[0]}</span>
+ <div style="flex:1;min-width:150px"><b>${a[1]}</b><span class="sub">${a[2]} with ${a[3]}</span></div>
+ <button class="btn small ghost" data-appt="${i}">Confirm on WhatsApp</button></div>`).join("");
+document.querySelectorAll("[data-appt]").forEach(b=>b.onclick=()=>{
+ const on=b.classList.toggle("done");b.classList.toggle("ghost",!on);
+ b.textContent=on?"✓ Confirmed":"Confirm on WhatsApp";});
+
+/* customers */
+function renderClients(q=""){$("custList").innerHTML=C.clients.filter(c=>c[0].toLowerCase().includes(q.toLowerCase()))
+ .map(c=>`<div class="tx"><div class="avatar">${c[0][0]}</div><div class="mid"><b>${c[0]}</b><span>${c[1]} · ${c[2]}</span></div>
+ ${c[3]>0?`<span class="pill">Due ${fmt(c[3])}</span>`:'<span class="pill ok">Paid up</span>'}</div>`).join("")
+ ||'<div class="empty">No customer matches that search.</div>';}
+$("custSearch").oninput=e=>renderClients(e.target.value);renderClients();
+
+/* closing expense */
+$("expBtn").onclick=()=>{const n=$("expName").value.trim(),a=parseFloat($("expAmt").value);
+ if(!n||!(a>0)){alert("Write the expense and an amount first.");return;}
+ expenses.push([n,a]);$("expName").value="";$("expAmt").value="";renderClosing();};
+
+/* reports */
+const days=["Sat","Sun","Mon","Tue","Wed","Thu","Today"];
+function renderWeek(){const w=[...C.week];w[6]=today;const mx=Math.max(...w);
+ $("weekBars").innerHTML=w.map((v,i)=>`<div class="splitrow"><span>${days[i]}</span>
+ <div class="track"><div class="fill" style="width:${Math.round(v/mx*100)}%"></div></div><b>${fmt(v)}</b></div>`).join("");}
+$("csvBtn").onclick=()=>{const w=[...C.week];w[6]=today;
+ const rows=[["Day","Sales ("+C.cur+")"],...w.map((v,i)=>[days[i],v])];
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));
+ a.download="salonpos-report.csv";a.click();};
+
+renderBill();renderDash();renderClosing();renderStaff();renderWeek();
+const q=new URLSearchParams(location.search);
+let tab=(q.get("tab")||"dashboard").toLowerCase();
+if(tab==="appts"||tab==="appointments")tab="bookings";
+if(tab==="bill")tab="pos";
+show(tab);
+if(q.get("receipt")==="1"){cart.set(3,1);cart.set(7,1);discount=10;
+ document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x.dataset.disc==="10"));
+ payment="Card";document.querySelectorAll("[data-pay]").forEach(x=>x.classList.toggle("on",x.dataset.pay==="Card"));
+ $("custName").value="Elena V.";$("staffSel").value="Olga";renderBill();openReceipt(false);}
+</script></body></html>
