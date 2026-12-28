@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salmiya Pearl Salon — SalonPOS (Kuwait)</title>
+<style>
+:root{
+ --burg:#57101f; --burg2:#7c1d30; --cta:#8a2438;
+ --ivory:#fbf7ef; --paper:#fffdf8; --pearl:#efe2d2; --pearl2:#e3d0ba;
+ --ink:#2e141a; --muted:#7d5d63; --line:#e2d2c2;
+ --serif:Georgia,"Times New Roman",Times,serif;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:var(--sans);background:var(--ivory);color:var(--ink);padding-bottom:118px;
+ background-image:radial-gradient(circle at 12% 0,rgba(227,208,186,.55),transparent 34%),radial-gradient(circle at 92% 8%,rgba(124,29,48,.07),transparent 30%)}
+button{font-family:inherit;cursor:pointer}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:600}
+
+/* ---- compact one-line header ---- */
+header{position:sticky;top:0;z-index:40;background:rgba(251,247,239,.94);backdrop-filter:blur(12px);
+ border-bottom:4px double var(--burg2)}
+.hwrap{max-width:1120px;margin:auto;display:flex;align-items:center;gap:10px;padding:9px 14px;min-height:54px}
+.pearl-mark{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 32% 28%,#fff 0 18%,#f3e7d6 42%,#cdb096 78%,#a98868 100%);
+ border:1px solid var(--pearl2);box-shadow:inset 0 -3px 7px rgba(87,16,31,.18),0 2px 6px rgba(87,16,31,.16);
+ font-family:var(--serif);color:var(--burg);font-size:16px}
+.hname{min-width:0;flex:1;line-height:1.15}
+.hname b{font-family:var(--serif);font-size:16.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.hname small{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.head-tag{flex:none;border:1px solid var(--burg2);color:var(--burg);border-radius:999px;
+ padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.12em;background:var(--paper)}
+
+main{max-width:1120px;margin:auto;padding:12px 14px 8px}
+
+/* ---- masthead: small, ledger starts on first screen ---- */
+.mast{text-align:center;padding:6px 4px 2px}
+.mast .kicker{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--burg2);font-weight:700}
+.mast h1{font-size:clamp(24px,5.6vw,40px);line-height:1.08;margin:4px 0 2px;color:var(--burg)}
+.mast p{color:var(--muted);font-size:13px;line-height:1.45}
+.pearls{display:flex;justify-content:center;align-items:center;gap:7px;margin:9px 0 2px}
+.pearls i{width:7px;height:7px;border-radius:50%;display:block;
+ background:radial-gradient(circle at 32% 28%,#fff 0 20%,#f0e2cf 48%,#bfa07f 100%);border:1px solid var(--pearl2)}
+.pearls i.big{width:11px;height:11px}
+.pearls::before,.pearls::after{content:"";height:0;flex:0 1 90px;border-top:3px double var(--pearl2)}
+
+/* ---- segmented nav: two rows on phone, all 7 visible ---- */
+.seg{margin:12px auto 4px;max-width:860px;background:var(--pearl);border:1px solid var(--pearl2);
+ border-radius:16px;padding:5px;display:grid;gap:5px}
+.seg-row{display:grid;gap:5px}
+.seg-row.r1{grid-template-columns:repeat(4,1fr)}
+.seg-row.r2{grid-template-columns:repeat(3,1fr)}
+.seg button{border:0;background:transparent;color:var(--burg);min-height:44px;border-radius:11px;
+ font-size:13px;font-weight:700;padding:6px 2px;line-height:1.1;white-space:nowrap}
+.seg button.on{background:var(--burg);color:#fff8ec;box-shadow:0 3px 10px rgba(87,16,31,.28)}
+.seg button:focus-visible,.btn:focus-visible,.add:focus-visible,.chip:focus-visible{outline:3px solid var(--pearl2);outline-offset:2px}
+
+.view{display:none;padding-top:14px}.view.on{display:block}
+.section-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.section-head h2{font-size:clamp(21px,4.6vw,30px);color:var(--burg)}
+.section-head span{color:var(--muted);font-size:12.5px}
+.hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin:4px 0 12px;max-width:680px}
+
+/* ---- ledger tables ---- */
+.ledger{background:var(--paper);border:1px solid var(--line);border-top:4px double var(--burg2);
+ border-radius:6px;box-shadow:0 10px 28px rgba(87,16,31,.07);overflow:hidden}
+.ledger+.ledger{margin-top:14px}
+.ledger-cap{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+ padding:13px 16px 9px;border-bottom:1px solid var(--line)}
+.ledger-cap h3{font-size:17px;color:var(--burg)}
+.ledger-cap small{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+.fixed{ table-layout:fixed }
+th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;
+ font-weight:800;padding:9px 16px 7px;border-bottom:3px double var(--line)}
+td{padding:12px 16px;border-bottom:1px solid #f0e4d4;vertical-align:middle;font-size:14.5px}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.num{font-family:var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums}
+td .sub{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.4}
+tr.hero-row td{background:#f4e9da;padding-top:15px;padding-bottom:15px}
+.hero-num{font-family:var(--serif);font-size:clamp(30px,7.4vw,46px);line-height:1;color:var(--burg);white-space:nowrap}
+.mid-num{font-family:var(--serif);font-size:clamp(20px,5vw,27px);color:var(--burg);white-space:nowrap}
+tr.total-row td{border-top:3px double var(--burg2);border-bottom:0;font-weight:800;background:#f4e9da}
+tr.total-row .num{font-size:19px;color:var(--burg)}
+.mini{display:flex;align-items:center;gap:9px;min-width:0}
+.mini .track{flex:1;min-width:34px;height:8px;border-radius:99px;background:var(--pearl);overflow:hidden}
+.mini .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--burg2),var(--cta))}
+.pct{color:var(--muted);font-size:12px;white-space:nowrap;min-width:38px;text-align:right}
+.due-pill{display:inline-block;border:1px solid var(--burg2);color:var(--burg);border-radius:999px;
+ padding:4px 9px;font-size:11.5px;font-weight:800;white-space:nowrap;background:rgba(239,226,210,.55)}
+.paid-pill{display:inline-block;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}
+
+/* ---- POS: classic price list + paper bill ---- */
+.posgrid{display:grid;gap:16px;align-items:start}
+.price-list td{padding-top:11px;padding-bottom:11px}
+.svc-name{font-family:var(--serif);font-size:16px;color:var(--ink)}
+.leader{display:block;border-bottom:2px dotted var(--pearl2);margin-top:6px}
+.price-list .num{font-size:16.5px;color:var(--burg);font-weight:600}
+.add{white-space:nowrap;min-width:68px;min-height:44px;border:1px solid var(--burg2);background:var(--paper);color:var(--burg);
+ border-radius:999px;font-weight:800;font-size:13.5px;padding:8px 14px}
+.add:active{background:var(--burg);color:#fff8ec}
+.in-bill{font-size:11px;color:var(--burg2);font-weight:800;letter-spacing:.04em}
+
+.bill{background:var(--paper);border:1px solid var(--line);border-radius:4px;position:relative;
+ box-shadow:0 14px 34px rgba(87,16,31,.10);padding:20px 18px 18px;margin-bottom:96px}
+.bill::before{content:"";position:absolute;inset:6px;border:1px solid var(--pearl);border-radius:3px;pointer-events:none}
+.bill>*{position:relative}
+.bill-head{text-align:center;border-bottom:4px double var(--burg2);padding-bottom:12px}
+.bill-head .pearls{margin:0 0 7px}
+.bill-head h2{font-size:23px;color:var(--burg)}
+.bill-head p{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.5}
+label{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:block;margin:15px 0 7px}
+input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:8px;background:var(--ivory);
+ color:var(--ink);font-size:16px;min-height:48px;font-family:inherit}
+.bill-line{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.bill-line .nm{flex:1;min-width:0}
+.bill-line .nm b{font-family:var(--serif);font-weight:600;font-size:15px;display:block;line-height:1.25}
+.bill-line .nm span{color:var(--muted);font-size:12px}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:44px;height:44px;border-radius:50%;border:1px solid var(--pearl2);background:var(--ivory);
+ font-size:19px;color:var(--burg);line-height:1}
+.qty b{min-width:18px;text-align:center;font-family:var(--serif);font-size:16px}
+.bill-line .amt{font-family:var(--serif);white-space:nowrap;color:var(--burg);font-size:15.5px;min-width:86px;text-align:right}
+.empty{color:var(--muted);padding:20px 6px;text-align:center;line-height:1.6;font-family:var(--serif);font-style:italic;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--pearl2);background:var(--ivory);color:var(--burg);padding:10px 14px;
+ border-radius:999px;font-weight:750;min-height:44px;font-size:13.5px}
+.chip.on{background:var(--burg);color:#fff8ec;border-color:var(--burg)}
+.totals{margin-top:16px;border-top:4px double var(--burg2);padding-top:10px}
+.totals .trow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;font-size:14px}
+.totals .trow span{color:var(--muted)}
+.totals .grand{font-family:var(--serif);font-size:clamp(27px,7vw,34px);color:var(--burg);white-space:nowrap}
+.btn{background:var(--cta);color:#fff8ec;border:0;border-radius:999px;padding:13px 22px;
+ font-weight:850;font-size:15px;min-height:50px;box-shadow:0 8px 20px rgba(138,36,56,.26)}
+.btn.ghost{background:transparent;color:var(--burg);border:1px solid var(--pearl2);box-shadow:none}
+.btn.small{padding:10px 16px;min-height:44px;font-size:13.5px}
+.btn.confirmed{background:var(--burg);color:#fff8ec;border-color:var(--burg)}
+.bill-actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.bill-actions .btn{flex:1}
+
+/* sticky checkout — POS only, content padded clear of it */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:45;max-width:720px;margin:auto;
+ background:var(--burg);color:#fff8ec;border-radius:16px;padding:11px 13px 11px 18px;display:none;
+ align-items:center;gap:14px;box-shadow:0 18px 44px rgba(46,10,18,.35);border:1px solid rgba(255,248,236,.25)}
+.bar.show{display:flex}
+.bar small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:800}
+.bar .bt{font-family:var(--serif);font-size:25px;line-height:1.1;white-space:nowrap}
+.bar .btn{margin-left:auto;flex:none;background:#fff8ec;color:var(--burg);box-shadow:none}
+
+/* bookings / lists as ledger rows */
+.appt td:first-child{width:64px}
+.appt-time{font-family:var(--serif);font-size:17px;color:var(--burg);white-space:nowrap}
+.appt .who{font-family:var(--serif);font-size:16px}
+.exp-form{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+.exp-form input:first-child{flex:2 1 160px}.exp-form input:nth-child(2){flex:1 1 110px}
+.panel-pad{padding:16px}
+.panel-pad .hint{margin-bottom:10px}
+
+footer{max-width:1120px;margin:auto;padding:16px 16px 34px;color:var(--muted);font-size:12.5px;line-height:1.65;text-align:center}
+footer .pearls{margin-bottom:10px}
+
+/* receipt modal — paper slip */
+.modal{position:fixed;inset:0;background:rgba(46,10,18,.58);z-index:60;display:none;place-items:center;padding:14px}
+.modal.on{display:grid}
+.receipt{background:var(--paper);color:var(--ink);width:100%;max-width:420px;border-radius:6px;
+ padding:24px 22px;max-height:90dvh;overflow:auto;box-shadow:0 26px 60px rgba(0,0,0,.35);
+ border-top:4px double var(--burg2)}
+.receipt h2{text-align:center;font-size:23px;color:var(--burg)}
+.receipt .c{text-align:center;color:var(--muted);font-size:12.5px;margin:5px 0 14px;line-height:1.6}
+.receipt table td{padding:10px 2px}
+.receipt .pearls{margin:2px 0 10px}
+.receipt-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.receipt-actions .btn{flex:1}
+
+@media(max-width:480px){
+ main{padding:10px 11px 6px}
+ .hwrap{padding:8px 11px}
+ .hname b{font-size:15px}.hname small{font-size:11px}
+ .seg button{font-size:12.5px;padding:6px 1px}
+ th,td{padding-left:12px;padding-right:12px}
+ td{font-size:14px}
+ .ledger-cap{padding-left:12px;padding-right:12px}
+ .bill{padding:18px 14px 16px}
+ .bill-line .amt{min-width:78px;font-size:14.5px}
+ .qty button{width:44px;height:44px}
+ .hero-num{font-size:27px}.mid-num{font-size:20px}
+ tr.total-row .num{font-size:17px}
+ .price-list .num{font-size:15px}.svc-name{font-size:15px}
+ .price-list col:nth-child(2){width:98px!important}.price-list col:nth-child(3){width:78px!important}
+ .add{min-width:62px;padding:8px 10px}
+ .appt-tbl,.appt-tbl tbody{display:block}
+ .appt{display:grid;grid-template-columns:58px 1fr;border-bottom:1px solid #f0e4d4;padding:12px 12px 13px;column-gap:6px}
+ .appt td{display:block;width:auto!important;border-bottom:0;padding:0}
+ .appt td:last-child{grid-column:1/-1;padding-top:10px}
+ .appt:last-child{border-bottom:0}
+ .appt .btn{width:100%}
+ .hide-phone{display:none}.phone-only{display:block}
+}
+@media(min-width:760px){td .sub.phone-only{display:none}}
+@media(min-width:760px){
+ .seg{grid-template-columns:1fr}
+ .seg-row.r1,.seg-row.r2{display:contents}
+ .seg{display:grid;grid-template-columns:repeat(7,1fr)}
+ .seg button{font-size:13.5px}
+}
+@media(min-width:1020px){
+ .dash-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}
+ .dash-grid .ledger+.ledger{margin-top:0}
+}
+@media(min-width:1020px){
+ .posgrid{grid-template-columns:1.35fr .9fr}
+ .bill{position:sticky;top:78px;margin-bottom:24px}
+ main{padding-top:18px}
+}
+</style></head>
+<body>
+<header><div class="hwrap">
+ <div class="pearl-mark" aria-hidden="true">P</div>
+ <div class="hname"><b>Salmiya Pearl Salon</b><small>Salmiya · Kuwait City</small></div>
+ <span class="head-tag">KUWAIT CITY · KWD</span>
+</div></header>
+
+<main>
+ <div class="mast">
+  <p class="kicker">SalonPOS · Kuwait</p>
+  <h1>The day, entered neatly.</h1>
+  <p>Kuwait City · prices in KWD</p>
+  <div class="pearls" aria-hidden="true"><i></i><i></i><i class="big"></i><i></i><i></i></div>
+ </div>
+
+ <nav class="seg" id="seg" aria-label="Salon sections">
+  <div class="seg-row r1">
+   <button data-tab="dashboard">Dashboard</button><button data-tab="pos">POS</button>
+   <button data-tab="appts">Bookings</button><button data-tab="customers">Customers</button>
+  </div>
+  <div class="seg-row r2">
+   <button data-tab="staff">Staff</button><button data-tab="closing">Closing</button>
+   <button data-tab="reports">Reports</button>
+  </div>
+ </nav>
+
+ <!-- DASHBOARD : table-first ledger -->
+ <section class="view" id="v-dashboard">
+  <div class="dash-grid">
+   <div class="ledger">
+    <div class="ledger-cap"><h3>Today&rsquo;s ledger</h3><small>Today</small></div>
+    <table class="fixed"><colgroup><col style="width:46%"><col></colgroup>
+     <tr class="hero-row"><td>Today&rsquo;s sales<span class="sub">All payment methods, entered as they happen</span></td>
+      <td class="r"><span class="hero-num" id="dSales"></span></td></tr>
+     <tr><td>Customers today<span class="sub">Walk-ins and appointments</span></td>
+      <td class="r"><span class="mid-num" id="dCust"></span></td></tr>
+     <tr><td>Package due<span class="sub">Balances still to collect</span></td>
+      <td class="r"><span class="mid-num" id="dDue"></span></td></tr>
+     <tr><td>Top service<span class="sub">Most booked this week</span></td>
+      <td class="r"><span class="mid-num" style="font-size:clamp(18px,4.6vw,24px)">Hair Colour</span></td></tr>
+    </table>
+   </div>
+   <div class="ledger">
+    <div class="ledger-cap"><h3>How today was paid</h3><small>Split</small></div>
+    <table>
+     <thead><tr><th>Method</th><th class="hide-phone">Share</th><th class="r">Amount</th></tr></thead>
+     <tbody id="dashSplit"></tbody>
+    </table>
+   </div>
+  </div>
+  <div class="ledger">
+   <div class="ledger-cap"><h3>This week, day by day</h3><small>KWD</small></div>
+   <table class="fixed"><colgroup><col style="width:58px"><col><col style="width:136px"></colgroup>
+    <thead><tr><th>Day</th><th>Sales</th><th class="r">Amount</th></tr></thead>
+    <tbody id="weekTable"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <!-- POS : classic price list + paper bill -->
+ <section class="view" id="v-pos">
+  <div class="section-head"><h2>Price list &amp; bill</h2><span>Prices · KWD</span></div>
+  <p class="hint">Tap <b>Add</b> beside a service and it is entered on the bill, like a line in the salon&rsquo;s book.</p>
+  <div class="posgrid">
+   <div class="ledger" style="margin-top:0">
+    <div class="ledger-cap"><h3>Services</h3><small>Tap to add</small></div>
+    <table class="price-list fixed"><colgroup><col><col style="width:108px"><col style="width:82px"></colgroup>
+     <thead><tr><th>Service</th><th class="r">Price</th><th class="r"><span class="hide-phone">Add</span></th></tr></thead>
+     <tbody id="svcRows"></tbody>
+    </table>
+   </div>
+
+   <div class="bill" id="bill">
+    <div class="bill-head">
+     <div class="pearls" aria-hidden="true"><i></i><i class="big"></i><i></i></div>
+     <h2>Current bill</h2>
+     <p>Salmiya Pearl Salon · Kuwait City<br>Amounts in KWD</p>
+    </div>
+    <label for="custName">Customer name</label>
+    <input id="custName" value="Walk-in customer">
+    <label for="staffSel">Served by</label>
+    <select id="staffSel"></select>
+    <div id="billLines"></div>
+    <label>Discount</label><div class="chips" id="discChips"></div>
+    <label>Payment method</label><div class="chips" id="payChips"></div>
+    <div class="totals">
+     <div class="trow"><span>Subtotal</span><b class="num" id="tSub"></b></div>
+     <div class="trow"><span>Discount</span><b class="num" id="tDisc"></b></div>
+     <div class="trow"><span style="color:var(--ink);font-weight:800">Total to pay</span><span class="grand" id="tGrand"></span></div>
+    </div>
+    <div class="bill-actions">
+     <button class="btn" id="checkoutBtn">Checkout</button>
+     <button class="btn ghost" id="clearBtn">New bill</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- BOOKINGS -->
+ <section class="view" id="v-appts">
+  <div class="section-head"><h2>Appointments today</h2><span>Today's book</span></div>
+  <p class="hint">The customer picks a slot, then the salon confirms by WhatsApp or phone — nothing is promised to the customer before you confirm.</p>
+  <div class="ledger" style="margin-top:0">
+   <div class="ledger-cap"><h3>Today&rsquo;s appointments</h3><small>Confirm each</small></div>
+   <table class="appt-tbl"><tbody id="apptList"></tbody></table>
+  </div>
+ </section>
+
+ <!-- CUSTOMERS -->
+ <section class="view" id="v-customers">
+  <div class="section-head"><h2>Customers &amp; packages</h2><span>Customer records</span></div>
+  <p class="hint">Sessions left and balances due, visible before the customer sits down.</p>
+  <div class="ledger" style="margin-top:0">
+   <div class="panel-pad" style="padding-bottom:4px">
+    <label for="custSearch" style="margin-top:0">Search customer</label>
+    <input id="custSearch" placeholder="Search by name…">
+   </div>
+   <table><tbody id="custList"></tbody></table>
+  </div>
+ </section>
+
+ <!-- STAFF -->
+ <section class="view" id="v-staff">
+  <div class="section-head"><h2>Staff commission</h2><span>Today</span></div>
+  <p class="hint">Commission builds up from each bill, so payday is a printout — not an argument.</p>
+  <div class="ledger" style="margin-top:0">
+   <div class="ledger-cap"><h3>Today, by stylist</h3><small>Commission</small></div>
+   <table class="fixed"><colgroup><col><col style="width:112px"><col style="width:104px"></colgroup>
+    <thead><tr><th>Stylist</th><th class="r">Sales</th><th class="r">Earned</th></tr></thead>
+    <tbody id="staffList"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <!-- CLOSING -->
+ <section class="view" id="v-closing">
+  <div class="section-head"><h2>Daily closing</h2><span>Today</span></div>
+  <p class="hint">Count the drawer against each payment method, then close the day.</p>
+  <div class="ledger" style="margin-top:0">
+   <div class="ledger-cap"><h3>Count against</h3><small>By method</small></div>
+   <table><tbody id="closeList"></tbody>
+    <tfoot><tr class="total-row"><td>Day total</td><td class="r"><span class="num" id="closeTotal"></span></td></tr></tfoot>
+   </table>
+  </div>
+  <div class="ledger">
+   <div class="ledger-cap"><h3>Expenses</h3><small>Today</small></div>
+   <div class="panel-pad">
+    <label for="expName" style="margin-top:0">Add an expense</label>
+    <div class="exp-form">
+     <input id="expName" placeholder="Expense name">
+     <input id="expAmt" type="number" min="0" step="0.001" placeholder="KWD">
+     <button class="btn small" id="expBtn">Add expense</button>
+    </div>
+   </div>
+   <table><tbody id="expList"></tbody></table>
+  </div>
+ </section>
+
+ <!-- REPORTS -->
+ <section class="view" id="v-reports">
+  <div class="section-head"><h2>Reports</h2><span>This week</span></div>
+  <p class="hint">This week&rsquo;s sales, entered day by day. Export keeps the salon&rsquo;s data in the salon&rsquo;s hands.</p>
+  <div class="ledger" style="margin-top:0">
+   <div class="ledger-cap"><h3>Week sales</h3><small>KWD</small></div>
+   <table class="fixed"><colgroup><col style="width:58px"><col><col style="width:136px"></colgroup>
+    <thead><tr><th>Day</th><th>Sales</th><th class="r">Amount</th></tr></thead>
+    <tbody id="reportTable"></tbody>
+    <tfoot><tr class="total-row"><td colspan="2">Week total</td><td class="r"><span class="num" id="weekTotal"></span></td></tr></tfoot>
+   </table>
+   <div class="panel-pad"><button class="btn" id="csvBtn">Export CSV</button></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="pearls" aria-hidden="true"><i></i><i></i><i class="big"></i><i></i><i></i></div>
+ Salmiya Pearl Salon, Kuwait City. Names, prices and totals shown illustrate a salon day in Kuwait.
+ Card payments are recorded here; taking the payment stays with the salon&rsquo;s own terminal or account.
+</footer>
+
+<div class="bar" id="stickyBar"><div><small>Bill total</small><span class="bt" id="barTotal"></span></div>
+ <button class="btn" id="barCheckout">Checkout →</button></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Receipt">
+ <div class="receipt">
+  <div class="pearls" aria-hidden="true"><i></i><i class="big"></i><i></i></div>
+  <h2>Salmiya Pearl Salon</h2>
+  <p class="c">Kuwait City, Kuwait<br>Receipt · <span id="rMeta"></span></p>
+  <table class="fixed"><colgroup><col><col style="width:146px"></colgroup><tbody id="rLines"></tbody>
+   <tfoot>
+    <tr><td>Discount</td><td class="r"><b class="num" id="rDisc"></b></td></tr>
+    <tr class="total-row"><td>Total paid</td><td class="r"><span class="num" id="rTotal" style="font-size:22px"></span></td></tr>
+   </tfoot>
+  </table>
+  <p class="c" id="rPay" style="margin-top:14px"></p>
+  <div class="receipt-actions">
+   <button class="btn" id="rNew">New bill</button>
+   <button class="btn ghost" id="rClose">Close</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const C={cur:"KWD",dec:3,payments:["Cash","Card (KNET)","Bank transfer"],
+ services:[["Signature Haircut",12.5],["Hair Colour",35],["Keratin Treatment",60],["Glow Facial",25],
+  ["Manicure + Pedicure",15],["Bridal Package",85],["Hair Spa Ritual",20],["Brow Shaping",6]],
+ today:512.5,customers_today:21,due:95,closing:[218.5,246,48],
+ week:[365,402,388,441,476,558,512.5],
+ clients:[["Dalal A.","+965 •••• 4410","Bridal Glow · 3 sessions left",35],
+  ["Maryam K.","+965 •••• 2087","Facial Plan · 5 sessions left",0],
+  ["Hessa M.","+965 •••• 9931","Hair Spa · 2 sessions left",20],
+  ["Noor S.","+965 •••• 5520","No package",0]],
+ staff:[["Shaima",228,10],["Bibi",174.5,10],["Rawan",110,8]],
+ appts:[["11:00","Dalal A.","Bridal trial","Shaima"],["13:30","Maryam K.","Glow Facial","Bibi"],
+  ["16:00","Hessa M.","Hair Spa Ritual","Rawan"],["18:00","Noor S.","Hair Colour","Shaima"]]};
+const fmt=n=>C.cur+" "+Number(n).toLocaleString("en-US",{minimumFractionDigits:C.dec,maximumFractionDigits:C.dec});
+const $=id=>document.getElementById(id);
+let cart=new Map(),discount=0,payment=C.payments[0],
+    today=C.today,closing=[...C.closing],custToday=C.customers_today,
+    staffSales=C.staff.map(s=>s[1]),expenses=[];
+
+/* segmented nav + ?tab= */
+const TABS=["dashboard","pos","appts","customers","staff","closing","reports"];
+function show(k){
+ if(!TABS.includes(k))k="dashboard";
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+k));
+ document.querySelectorAll("#seg button").forEach(t=>t.classList.toggle("on",t.dataset.tab===k));
+ $("stickyBar").classList.toggle("show",k==="pos");
+}
+document.querySelectorAll("#seg button").forEach(t=>t.onclick=()=>{show(t.dataset.tab);window.scrollTo({top:0,behavior:"smooth"});});
+
+/* POS price list */
+function renderServices(){
+ $("svcRows").innerHTML=C.services.map(([n,p],i)=>{
+  const q=cart.get(i)||0;
+  return `<tr><td><span class="svc-name">${n}</span><span class="leader"></span>
+    ${q?`<span class="in-bill">On bill × ${q}</span>`:`<span class="sub">Tap to add</span>`}</td>
+   <td class="r"><span class="num">${fmt(p)}</span></td>
+   <td class="r"><button class="add" data-svc="${i}" aria-label="Add ${n}">Add +</button></td></tr>`;}).join("");
+ document.querySelectorAll("[data-svc]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.svc;cart.set(i,(cart.get(i)||0)+1);renderBill();});
+}
+$("staffSel").innerHTML=C.staff.map(s=>`<option>${s[0]}</option>`).join("");
+$("discChips").innerHTML=[0,5,10,15].map(d=>
+ `<button class="chip${d===0?" on":""}" data-disc="${d}">${d}%</button>`).join("");
+document.querySelectorAll("[data-disc]").forEach(b=>b.onclick=()=>{
+ discount=+b.dataset.disc;
+ document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x===b));renderBill();});
+$("payChips").innerHTML=C.payments.map((p,i)=>
+ `<button class="chip${i===0?" on":""}" data-pay="${p}">${p}</button>`).join("");
+document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{
+ payment=b.dataset.pay;
+ document.querySelectorAll("[data-pay]").forEach(x=>x.classList.toggle("on",x===b));});
+
+function totals(){let sub=0;cart.forEach((q,i)=>sub+=C.services[i][1]*q);
+ const disc=sub*discount/100;return{sub,disc,grand:sub-disc};}
+function renderBill(){
+ const box=$("billLines");
+ if(!cart.size){box.innerHTML='<div class="empty">No services entered yet.<br>Tap Add beside a service to begin the bill.</div>';}
+ else box.innerHTML=[...cart.entries()].map(([i,q])=>
+  `<div class="bill-line"><div class="nm"><b>${C.services[i][0]}</b><span>${fmt(C.services[i][1])} each</span></div>
+   <div class="qty"><button data-dec="${i}" aria-label="One less ${C.services[i][0]}">−</button><b>${q}</b>
+   <button data-inc="${i}" aria-label="One more ${C.services[i][0]}">+</button></div>
+   <span class="amt">${fmt(C.services[i][1]*q)}</span></div>`).join("");
+ document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.inc;cart.set(i,cart.get(i)+1);renderBill();});
+ document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.dec,q=cart.get(i)-1;q<=0?cart.delete(i):cart.set(i,q);renderBill();});
+ const t=totals();
+ $("tSub").textContent=fmt(t.sub);$("tDisc").textContent="− "+fmt(t.disc);
+ $("tGrand").textContent=fmt(t.grand);$("barTotal").textContent=fmt(t.grand);
+ renderServices();
+}
+function clearBill(){cart.clear();discount=0;
+ document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x.dataset.disc==="0"));
+ renderBill();}
+$("clearBtn").onclick=clearBill;
+
+function openReceipt(){
+ const t=totals();
+ $("rMeta").textContent=$("custName").value+" · served by "+$("staffSel").value;
+ $("rLines").innerHTML=[...cart.entries()].map(([i,q])=>
+  `<tr><td>${C.services[i][0]} <span class="sub" style="display:inline">× ${q}</span></td>
+   <td class="r"><b class="num">${fmt(C.services[i][1]*q)}</b></td></tr>`).join("");
+ $("rDisc").textContent="− "+fmt(t.disc);
+ $("rTotal").textContent=fmt(t.grand);
+ $("rPay").textContent="Paid by "+payment+" · Thank you for visiting";
+ $("modal").classList.add("on");
+}
+function checkout(){
+ if(!cart.size){alert("Add a service first — tap Add beside any service.");return;}
+ const t=totals();
+ today+=t.grand;custToday+=1;
+ closing[C.payments.indexOf(payment)]+=t.grand;
+ const si=C.staff.findIndex(s=>s[0]===$("staffSel").value);
+ if(si>=0)staffSales[si]+=t.grand;
+ renderDash();renderClosing();renderStaff();
+ openReceipt();
+}
+$("checkoutBtn").onclick=checkout;$("barCheckout").onclick=checkout;
+$("rClose").onclick=()=>$("modal").classList.remove("on");
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("on");});
+$("rNew").onclick=()=>{$("modal").classList.remove("on");clearBill();};
+
+/* dashboard + closing */
+function splitRows(withShare){
+ const total=closing.reduce((a,b)=>a+b,0)||1;
+ return C.payments.map((p,i)=>{
+  const pct=Math.round(closing[i]/total*100);
+  return `<tr><td><b>${p}</b>${withShare?`<span class="sub phone-only">${pct}% of today</span>`:""}</td>${withShare?
+   `<td class="hide-phone"><div class="mini"><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="pct">${pct}%</span></div></td>`:""}
+   <td class="r"><span class="num" style="font-size:16px;color:var(--burg)">${fmt(closing[i])}</span></td></tr>`;}).join("");
+}
+function renderDash(){
+ $("dSales").textContent=fmt(today);
+ $("dCust").textContent=custToday;
+ $("dDue").textContent=fmt(C.due);
+ $("dashSplit").innerHTML=splitRows(true);
+}
+function renderClosing(){
+ $("closeList").innerHTML=splitRows(false);
+ $("closeTotal").textContent=fmt(closing.reduce((a,b)=>a+b,0));
+}
+
+/* week tables (dashboard + reports) */
+const days=["Sat","Sun","Mon","Tue","Wed","Thu","Today"],mx=Math.max(...C.week);
+function weekRows(){
+ return C.week.map((v,i)=>
+  `<tr${i===6?' style="background:rgba(239,226,210,.45)"':""}>
+   <td><b>${days[i]}</b></td>
+   <td><div class="mini"><div class="track"><div class="fill" style="width:${Math.round(v/mx*100)}%"></div></div></div></td>
+   <td class="r"><span class="num">${fmt(v)}</span></td></tr>`).join("");
+}
+$("weekTable").innerHTML=weekRows();
+$("reportTable").innerHTML=weekRows();
+$("weekTotal").textContent=fmt(C.week.reduce((a,b)=>a+b,0));
+$("csvBtn").onclick=()=>{
+ const rows=[["Day","Sales ("+C.cur+")"],...C.week.map((v,i)=>[days[i],v.toFixed(3)])];
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));
+ a.download="salonpos-kuwait-report.csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+
+/* bookings — confirm toggle */
+$("apptList").innerHTML=C.appts.map((a,i)=>
+ `<tr class="appt"><td><span class="appt-time">${a[0]}</span></td>
+  <td><span class="who">${a[1]}</span><span class="sub">${a[2]} with ${a[3]} · slot picked by customer</span></td>
+  <td class="r"><button class="btn small ghost" data-appt="${i}" aria-pressed="false">Confirm on WhatsApp</button></td></tr>`).join("");
+document.querySelectorAll("[data-appt]").forEach(b=>b.onclick=()=>{
+ const on=b.getAttribute("aria-pressed")==="true";
+ b.setAttribute("aria-pressed",String(!on));
+ b.textContent=on?"Confirm on WhatsApp":"✓ Confirmed — tap to undo";
+ b.classList.toggle("confirmed",!on);b.classList.toggle("ghost",on);});
+
+/* customers */
+function renderClients(q=""){
+ const list=C.clients.filter(c=>c[0].toLowerCase().includes(q.toLowerCase()));
+ $("custList").innerHTML=list.map(c=>
+  `<tr><td><span class="who serif" style="font-size:16px">${c[0]}</span>
+    <span class="sub">${c[1]} · ${c[2]}</span></td>
+   <td class="r">${c[3]>0?`<span class="due-pill">Due ${fmt(c[3])}</span>`:'<span class="paid-pill">Paid up</span>'}</td></tr>`).join("")
+  ||'<tr><td colspan="2"><div class="empty">No customer matches that search.</div></td></tr>';
+}
+$("custSearch").oninput=e=>renderClients(e.target.value);renderClients();
+
+/* staff */
+function renderStaff(){
+ $("staffList").innerHTML=C.staff.map((s,i)=>
+  `<tr><td><span class="serif" style="font-size:16px">${s[0]}</span>
+    <span class="sub">${s[2]}% commission</span></td>
+   <td class="r"><span class="num">${fmt(staffSales[i])}</span></td>
+   <td class="r"><span class="num" style="color:var(--burg);font-size:16px">${fmt(staffSales[i]*s[2]/100)}</span></td></tr>`).join("");
+}
+
+/* expenses */
+function renderExpenses(){
+ $("expList").innerHTML=expenses.length?expenses.map(e=>
+  `<tr><td>${e[0]}</td><td class="r"><b class="num">− ${fmt(e[1])}</b></td></tr>`).join("")
+  :'<tr><td colspan="2"><div class="empty">No expenses entered yet today.</div></td></tr>';
+}
+$("expBtn").onclick=()=>{
+ const n=$("expName").value.trim(),a=parseFloat($("expAmt").value);
+ if(!n||!(a>0)){alert("Write the expense and an amount first.");return;}
+ expenses.push([n,a]);$("expName").value="";$("expAmt").value="";renderExpenses();};
+
+/* init + deep links (?tab=pos&receipt=1 for screenshots) */
+renderBill();renderDash();renderClosing();renderStaff();renderExpenses();
+const params=new URLSearchParams(location.search);
+show(params.get("tab")||"dashboard");
+if(params.get("receipt")==="1"){
+ cart.set(1,1);cart.set(3,1); /* Hair Colour + Glow Facial */
+ renderBill();openReceipt();
+}
+</script></body></html>
