@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor Ladies Salon &amp; Spa — SalonPOS (Saudi Arabia)</title>
+<style>
+:root{
+  --bg:#100f0d;          /* near-black charcoal */
+  --panel:#1a1814;       /* raised charcoal */
+  --panel2:#211e18;
+  --ivory:#f4ecdc;       /* primary text */
+  --muted:#cfbfa3;       /* secondary text, readable on charcoal */
+  --gold:#c9a45c;        /* bronze / gold accent + CTA */
+  --gold-ink:#191307;
+  --line:#3a3325;        /* hairline */
+  --serif:'Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ivory);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ar{font-family:var(--serif)}
+.app{display:block}
+
+/* ---------- Side rail (desktop) / top header (phone) ---------- */
+aside{background:#0b0a08;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.brand .mark{font-family:var(--serif);font-size:34px;line-height:1;color:var(--gold);flex:none}
+.brand .bname{min-width:0;flex:1}
+.brand .bname b{display:block;font-family:var(--serif);font-weight:600;font-size:16px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .bname small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{flex:none;border:1px solid var(--gold);color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.18em;padding:5px 8px;border-radius:2px}
+nav{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:0 12px 12px}
+nav button{min-height:44px;border:1px solid var(--line);border-radius:3px;background:var(--panel);color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.02em;padding:6px 2px;grid-column:span 3}
+nav button:nth-child(n+5){grid-column:span 4}
+nav button.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.railfoot{display:none}
+.ghost-rail{display:none}
+
+/* ---------- Content ---------- */
+.content{min-width:0}
+.topbar{display:none}
+main{padding:14px 14px 20px;max-width:1120px;margin:0 auto}
+.view{display:none}
+.view.on{display:block}
+.vhead{margin:2px 0 14px}
+.vhead .kick{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.vhead h1{font-family:var(--serif);font-weight:600;font-size:clamp(26px,6vw,40px);line-height:1.08;margin-top:5px}
+.vhead p{color:var(--muted);font-size:14px;line-height:1.55;margin-top:6px;max-width:620px}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:14px}
+
+/* ---------- KPI strip ---------- */
+.kpis{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:4px;background:var(--panel);overflow:hidden;position:relative}
+.kpi{padding:15px 16px 13px;min-width:0;position:relative}
+.kpi:nth-child(odd){border-right:1px solid var(--line)}
+.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.kpi small{display:block;color:var(--gold);font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.kpi .num{font-family:var(--serif);font-size:clamp(24px,6.4vw,36px);line-height:1.12;margin-top:5px;white-space:nowrap}
+.kpi .num.txt{font-size:clamp(19px,5vw,27px);white-space:normal}
+.kpi p{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.4}
+
+/* ---------- Panels & elegant rows ---------- */
+.panel{border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:18px 16px;margin-top:14px;position:relative;overflow:hidden}
+.panel h2{font-family:var(--serif);font-weight:600;font-size:21px}
+.panel .hint{color:var(--muted);font-size:13.5px;line-height:1.55;margin:5px 0 8px}
+.ghost-ar{position:absolute;right:12px;top:4px;font-family:var(--serif);font-size:92px;line-height:1;color:rgba(201,164,92,.06);pointer-events:none;user-select:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-size:15px}
+.row span.sub{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:2px}
+.amt{font-family:var(--serif);font-size:18px;white-space:nowrap;color:var(--ivory)}
+.pill{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:2px;padding:5px 9px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.paid{border-color:var(--line);color:var(--muted)}
+
+/* ---------- Week chart: thin bronze columns ---------- */
+.chart{display:flex;align-items:flex-end;gap:6px;height:168px;margin-top:16px;border-bottom:1px solid var(--gold);padding:0 2px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.col .val{font-size:10.5px;color:var(--muted);margin-bottom:6px;white-space:nowrap}
+.col .barv{width:10px;background:linear-gradient(180deg,#e3c07c,var(--gold) 55%,#8a6c33);border-radius:2px 2px 0 0;min-height:4px}
+.col.today .barv{background:linear-gradient(180deg,#f6dd9f,#d9b76a)}
+.days{display:flex;gap:6px;padding:8px 2px 0}
+.days span{flex:1;text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.days span.today{color:var(--gold);font-weight:800}
+
+/* ---------- POS: luxury menu list ---------- */
+.posgrid{display:grid;gap:14px;align-items:start}
+.menu{border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:8px 16px 12px;position:relative;overflow:hidden}
+.menu .mhead{text-align:center;padding:16px 0 6px}
+.menu .mhead .ar{font-size:40px;color:var(--gold);line-height:1}
+.menu .mhead h2{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.menu .mhead p{color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+.mrow{display:flex;align-items:center;width:100%;text-align:left;min-height:58px;padding:10px 2px;border-bottom:1px solid var(--line);gap:8px}
+.mrow:last-child{border-bottom:0}
+.mrow:active{background:var(--panel2)}
+.mrow .nm{font-family:var(--serif);font-size:15.5px;line-height:1.25;white-space:nowrap}
+.mrow .nm small{display:block;font-family:system-ui,sans-serif;font-size:11.5px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+.mrow .leader{flex:1;border-bottom:2px dotted #9a7f4c;transform:translateY(-3px);min-width:18px}
+.mrow .pr{font-family:var(--serif);font-size:15.5px;white-space:nowrap}
+.mrow .add{flex:none;width:44px;height:44px;border:1px solid var(--gold);border-radius:3px;color:var(--gold);display:grid;place-items:center;font-size:20px;font-weight:700;position:relative}
+.mrow .add .cnt{position:absolute;top:-8px;right:-8px;background:var(--gold);color:var(--gold-ink);font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:2px;display:grid;place-items:center;padding:0 4px}
+
+/* ---------- Bill ---------- */
+.bill{border:1px solid var(--gold);border-radius:4px;background:var(--panel);padding:18px 16px;margin-bottom:96px}
+.bill h2{font-family:var(--serif);font-weight:600;font-size:22px}
+.bill h2 .ar{color:var(--gold)}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:16px 0 7px}
+input,select{width:100%;min-height:48px;padding:12px;border:1px solid var(--line);border-radius:3px;background:#12110e;color:var(--ivory);font-size:16px}
+input::placeholder{color:#8d7f66}
+.line{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px dotted #57492c}
+.line .nm{flex:1;min-width:0}
+.line .nm b{display:block;font-size:14.5px}
+.line .nm span{color:var(--muted);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:44px;height:44px;border:1px solid var(--line);border-radius:3px;background:var(--panel2);font-size:19px;color:var(--gold)}
+.qty b{min-width:18px;text-align:center}
+.empty{color:var(--muted);text-align:center;padding:20px 8px;line-height:1.6;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:3px;background:#12110e;color:var(--muted);font-weight:700;font-size:14px}
+.chip.on{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.totals{margin-top:16px;border-top:1px solid var(--gold);padding-top:10px}
+.totals .row{padding:6px 0;border:0}
+.totals .row span{color:var(--muted)}
+.grand{font-family:var(--serif);font-size:32px;color:var(--gold);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 22px;border-radius:3px;background:var(--gold);color:var(--gold-ink);font-weight:900;font-size:15px;letter-spacing:.02em}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ivory)}
+.btn.small{min-height:44px;padding:10px 16px;font-size:13.5px}
+.btn.done{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- Sticky checkout ---------- */
+.stickybar{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:none;align-items:center;gap:14px;background:rgba(20,18,14,.96);border:1px solid var(--gold);border-radius:4px;padding:10px 12px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.stickybar.show{display:flex}
+.stickybar small{display:block;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.stickybar .bt{font-family:var(--serif);font-size:24px;color:var(--gold);white-space:nowrap}
+.stickybar .btn{margin-left:auto;flex:none}
+
+/* ---------- Receipt modal ---------- */
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:14px;background:rgba(5,4,3,.78)}
+.modal.on{display:grid}
+.receipt{background:#f7f0df;color:#241d10;width:100%;max-width:430px;border-radius:4px;padding:26px 22px;max-height:92dvh;overflow:auto;border-top:5px solid var(--gold)}
+.receipt .ar{display:block;text-align:center;font-size:44px;color:#96742f;line-height:1}
+.receipt h2{font-family:var(--serif);font-weight:600;text-align:center;font-size:21px;margin-top:6px}
+.receipt .c{text-align:center;color:#6d5f43;font-size:13px;line-height:1.55;margin:5px 0 14px}
+.receipt .row{border-bottom:1px dotted #c4b28a;padding:10px 0}
+.receipt .row span{color:#4a3f27}
+.receipt .amt{color:#241d10}
+.receipt .btn.ghost{border-color:#c4b28a;color:#241d10}
+
+footer{max-width:1120px;margin:0 auto;padding:4px 16px 34px;color:var(--muted);font-size:12.5px;line-height:1.65}
+footer b{color:var(--gold)}
+.expform{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.expform input{flex:2;min-width:150px;width:auto}
+.expform input[type=number]{flex:1;min-width:105px}
+
+@media(min-width:640px) and (max-width:899px){
+  nav{display:flex}
+  nav button,nav button:nth-child(n+5){flex:1;grid-column:auto;font-size:13.5px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpi{border-bottom:0!important}
+  .kpi:not(:last-child){border-right:1px solid var(--line)}
+  .kpi .num{font-size:27px}
+  .kpi .num.txt{font-size:20px}
+}
+/* ---------- Tablet / desktop: left side rail ---------- */
+@media(min-width:900px){
+  .app{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
+  aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;border-bottom:0;border-right:1px solid var(--line);padding:26px 0 20px;overflow:hidden}
+  aside .ghost-rail{display:block;position:absolute;left:30px;bottom:100px;font-family:var(--serif);font-size:104px;line-height:1;color:rgba(201,164,92,.08);pointer-events:none;user-select:none}
+  .brand{flex-direction:column;align-items:flex-start;gap:6px;padding:0 24px}
+  .brand .mark{font-size:72px;margin-left:8px;padding-bottom:6px}
+  .brand .bname b{font-size:19px;white-space:normal}
+  .brand .bname small{margin-top:4px}
+  .badge{margin-top:12px}
+  nav{display:flex;flex-direction:column;gap:2px;padding:26px 14px 0}
+  nav button{grid-column:auto;text-align:left;border:0;border-left:2px solid transparent;background:transparent;border-radius:0;padding:12px 12px;font-size:14.5px;letter-spacing:.04em}
+  nav button:nth-child(n+5){grid-column:auto}
+  nav button:hover{color:var(--ivory)}
+  nav button.on{background:var(--panel2);border-left-color:var(--gold);color:var(--gold)}
+  .railfoot{display:block;margin-top:auto;padding:0 24px;color:var(--muted);font-size:12px;line-height:1.6;position:relative}
+  .railfoot b{color:var(--gold)}
+  .topbar{display:flex;align-items:center;gap:14px;padding:16px 30px;border-bottom:1px solid var(--line)}
+  .topbar .t{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .topbar .t b{color:var(--gold)}
+  .topbar .date{margin-left:auto;color:var(--muted);font-size:13px}
+  main{padding:26px 30px 24px}
+  footer{padding:4px 30px 40px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpi{padding:20px 20px 16px;border-bottom:0!important}
+  .kpi:not(:last-child){border-right:1px solid var(--line)}
+  .split2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .split2 .panel{margin-top:14px}
+  .posgrid{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr)}
+  .bill{position:sticky;top:22px;margin-bottom:0}
+  .stickybar{display:none!important}
+  .mrow .nm,.mrow .pr{font-size:17.5px}
+  body{padding-bottom:0}
+}
+@media(max-width:899px){
+  .brand{gap:9px;padding:10px 12px}
+  .brand .mark{font-size:30px;margin-left:4px}
+  .brand .bname b{font-size:14.5px}
+  .brand .bname small{font-size:10px;letter-spacing:.09em}
+  .badge{font-size:9px;letter-spacing:.12em;padding:5px 6px}
+  body{padding-bottom:0}
+  .apptrow{flex-direction:column;align-items:stretch;gap:10px}
+  .apptrow .btn{width:100%}
+  .col .val{font-size:9.5px}
+}
+</style></head>
+<body>
+<div class="app">
+
+<aside>
+  <span class="ghost-rail ar" aria-hidden="true">نور</span>
+  <div class="brand">
+    <span class="mark ar" aria-hidden="true">نور</span>
+    <div class="bname"><b>Noor Ladies Salon &amp; Spa</b><small>Riyadh · Saudi Arabia</small></div>
+    <span class="badge">RIYADH · SAR</span>
+  </div>
+  <nav id="tabs" aria-label="Sections"></nav>
+  <p class="railfoot"><b>SalonPOS</b><br>Noor Ladies Salon &amp; Spa, Riyadh. Prices in SAR.</p>
+</aside>
+
+<div class="content">
+  <div class="topbar"><span class="t">SalonPOS · <b>Saudi Arabia</b></span><span class="date">Today · Riyadh</span></div>
+  <main>
+
+  <!-- DASHBOARD -->
+  <section class="view" id="v-dashboard">
+    <div class="vhead">
+      <span class="kick">Noor · Riyadh</span>
+      <h1>Good evening, Noor.</h1>
+      <p>Today's salon at a glance — sales, packages due and how customers paid.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><small>Today's sales</small><div class="num" id="dSales"></div><p>All payment methods</p></div>
+      <div class="kpi"><small>Customers today</small><div class="num" id="dCust"></div><p>Walk-ins &amp; appointments</p></div>
+      <div class="kpi"><small>Package due</small><div class="num" id="dDue"></div><p>Balances to collect</p></div>
+      <div class="kpi"><small>Top service</small><div class="num txt">Keratin Treatment</div><p>Most booked this week</p></div>
+    </div>
+    <div class="split2">
+      <div class="panel"><span class="ghost-ar ar" aria-hidden="true">نور</span>
+        <h2>Paid by</h2><p class="hint">Today's split — the same figures you close the day with.</p>
+        <div id="dashSplit"></div>
+      </div>
+      <div class="panel">
+        <h2>This week</h2><p class="hint">Daily sales in SAR.</p>
+        <div class="chart" id="dashChart"></div><div class="days" id="dashDays"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POS -->
+  <section class="view" id="v-pos">
+    <div class="vhead">
+      <span class="kick">Point of sale</span>
+      <h1>The menu, tapped into a bill.</h1>
+      <p>Tap a service to add it. Prices in SAR.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="posgrid">
+      <div class="menu">
+        <div class="mhead"><span class="ar" aria-hidden="true">نور</span>
+          <h2>Services</h2><p>Price menu · SAR</p></div>
+        <div id="menuList"></div>
+      </div>
+      <div class="bill">
+        <h2>Current bill <span class="ar" aria-hidden="true">· نور</span></h2>
+        <label for="custName">Customer name</label>
+        <input id="custName" value="Walk-in customer">
+        <label for="staffSel">Served by</label>
+        <select id="staffSel"></select>
+        <div id="billLines"></div>
+        <label>Discount</label>
+        <div class="chips" id="discChips"></div>
+        <label>Payment method</label>
+        <div class="chips" id="payChips"></div>
+        <div class="totals">
+          <div class="row"><span>Subtotal</span><b id="tSub"></b></div>
+          <div class="row"><span>Discount</span><b id="tDisc"></b></div>
+          <div class="row"><span><b style="color:var(--ivory)">Total</b></span><span class="grand" id="tGrand"></span></div>
+        </div>
+        <div class="btnrow">
+          <button class="btn" id="checkoutBtn">Checkout</button>
+          <button class="btn ghost" id="clearBtn">New bill</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKINGS -->
+  <section class="view" id="v-appts">
+    <div class="vhead">
+      <span class="kick">Bookings</span>
+      <h1>Appointments today</h1>
+      <p>The customer picks a slot, then the salon confirms by WhatsApp or phone — nothing is promised to the customer before you confirm.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="panel" style="margin-top:0"><span class="ghost-ar ar" aria-hidden="true">نور</span>
+      <div id="apptList"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section class="view" id="v-customers">
+    <div class="vhead">
+      <span class="kick">Customers</span>
+      <h1>Packages &amp; balances</h1>
+      <p>Sessions left and balances due, visible before the customer sits down.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="panel" style="margin-top:0">
+      <input id="custSearch" placeholder="Search customer…" aria-label="Search customer">
+      <div id="custList" style="margin-top:6px"></div>
+    </div>
+  </section>
+
+  <!-- STAFF -->
+  <section class="view" id="v-staff">
+    <div class="vhead">
+      <span class="kick">Staff</span>
+      <h1>Commission, already counted</h1>
+      <p>Commission builds up from each bill, so payday is a printout — not an argument.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="panel" style="margin-top:0"><span class="ghost-ar ar" aria-hidden="true">نور</span>
+      <div id="staffList"></div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="view" id="v-closing">
+    <div class="vhead">
+      <span class="kick">Daily closing</span>
+      <h1>Close the day</h1>
+      <p>Count the drawer against each payment method, note expenses, then close.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="panel" style="margin-top:0">
+      <div id="closeList"></div>
+      <div class="row"><b>Day total</b><span class="amt" id="closeTotal" style="color:var(--gold);font-size:22px"></span></div>
+      <div class="row"><span class="sub" style="margin:0">Expenses today</span><b id="expTotal"></b></div>
+      <div class="row"><b>Net after expenses</b><span class="amt" id="netTotal"></span></div>
+      <label>Add an expense</label>
+      <div class="expform">
+        <input id="expName" placeholder="e.g. Hair colour stock" aria-label="Expense name">
+        <input id="expAmt" type="number" min="0" inputmode="decimal" placeholder="SAR" aria-label="Expense amount in SAR">
+        <button class="btn small" id="expBtn">Add expense</button>
+      </div>
+      <div id="expList"></div>
+    </div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="view" id="v-reports">
+    <div class="vhead">
+      <span class="kick">Reports</span>
+      <h1>This week in SAR</h1>
+      <p>This weekly sales. Export keeps the salon's data in the salon's hands.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="panel" style="margin-top:0">
+      <div class="chart" id="repChart"></div><div class="days" id="repDays"></div>
+      <div id="repRows" style="margin-top:14px"></div>
+      <div class="btnrow"><button class="btn" id="csvBtn">Export CSV</button></div>
+    </div>
+  </section>
+
+  </main>
+  <footer><b>Noor Ladies Salon &amp; Spa, Riyadh.</b> Names, prices and totals shown illustrate a salon day in Saudi Arabia. Card and wallet payments are recorded here; taking the payment stays with the salon's own terminal or account.</footer>
+</div>
+</div>
+
+<div class="stickybar" id="stickyBar">
+  <div><small>Bill total</small><span class="bt" id="barTotal"></span></div>
+  <button class="btn" id="barCheckout">Checkout →</button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Receipt">
+  <div class="receipt">
+    <span class="ar" aria-hidden="true">نور</span>
+    <h2>Noor Ladies Salon &amp; Spa</h2>
+    <p class="c">Riyadh, Saudi Arabia<br>Receipt · <span id="rMeta"></span></p>
+    <div id="rLines"></div>
+    <div class="row"><span>Discount</span><b id="rDisc"></b></div>
+    <div class="row"><b>Total paid</b><span class="amt" id="rTotal" style="font-size:24px"></span></div>
+    <p class="c" id="rPay" style="margin-top:12px"></p>
+    <div class="btnrow" style="justify-content:center">
+      <button class="btn" id="rNew">New bill</button>
+      <button class="btn ghost" id="rClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const C={cur:"SAR",dec:2,
+ payments:["Cash","Card (mada)","Apple Pay","Bank transfer"],
+ services:[["Signature Haircut",120],["Hair Colour",350],["Keratin Treatment",650],["Glow Facial",280],
+  ["Manicure + Pedicure",180],["Bridal Package",899],["Hair Spa Ritual",220],["Brow Shaping",80]],
+ today:5279,customers_today:26,due:1150,closing:[1980,2149,760,390],
+ week:[3900,4250,4100,4680,5020,5840,5279],
+ clients:[["Sara A.","+966 5• ••• 4410","Bridal Glow · 3 sessions left",450],
+  ["Noura K.","+966 5• ••• 2087","Facial Plan · 5 sessions left",0],
+  ["Huda M.","+966 5• ••• 9931","Hair Spa · 2 sessions left",220],
+  ["Reem S.","+966 5• ••• 5520","No package",0]],
+ staff:[["Layla",2310,10],["Maha",1769,10],["Rana",1200,8]],
+ appts:[["11:00","Sara A.","Bridal trial","Layla"],["13:00","Noura K.","Glow Facial","Maha"],
+  ["16:00","Huda M.","Hair Spa Ritual","Rana"],["18:30","Reem S.","Hair Colour","Layla"]]};
+const fmt=n=>C.cur+" "+Number(n).toLocaleString("en-US",{minimumFractionDigits:C.dec,maximumFractionDigits:C.dec});
+const $=id=>document.getElementById(id);
+let cart=new Map(),discount=0,payment=C.payments[0];
+let today=C.today,closing=[...C.closing],custToday=C.customers_today,expenses=[];
+let staffSales=C.staff.map(s=>s[1]);
+
+/* Navigation */
+const TABS=[["dashboard","Dashboard"],["pos","POS"],["appts","Bookings"],["customers","Customers"],
+ ["staff","Staff"],["closing","Closing"],["reports","Reports"]];
+$("tabs").innerHTML=TABS.map(([k,t])=>`<button data-tab="${k}">${t}</button>`).join("");
+let currentTab="dashboard";
+function show(k){
+  currentTab=k;
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+k));
+  document.querySelectorAll("[data-tab]").forEach(t=>t.classList.toggle("on",t.dataset.tab===k));
+  $("stickyBar").classList.toggle("show",k==="pos");
+}
+document.querySelectorAll("[data-tab]").forEach(t=>t.onclick=()=>{show(t.dataset.tab);window.scrollTo(0,0);});
+
+/* POS menu — luxury price-list rows with dotted leaders */
+function renderMenu(){
+  $("menuList").innerHTML=C.services.map(([n,p],i)=>{
+    const q=cart.get(i)||0;
+    return `<button class="mrow" data-svc="${i}" aria-label="Add ${n}, ${fmt(p)}">
+      <span class="nm">${n}</span>
+      <span class="leader" aria-hidden="true"></span>
+      <span class="pr">${fmt(p)}</span>
+      <span class="add" aria-hidden="true">+${q?`<span class="cnt">${q}</span>`:""}</span>
+    </button>`;}).join("");
+  document.querySelectorAll("[data-svc]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.svc;cart.set(i,(cart.get(i)||0)+1);renderBill();});
+}
+$("staffSel").innerHTML=C.staff.map(s=>`<option>${s[0]}</option>`).join("");
+$("discChips").innerHTML=[0,5,10,15].map(d=>
+  `<button class="chip${d===0?" on":""}" data-disc="${d}">${d}%</button>`).join("");
+document.querySelectorAll("[data-disc]").forEach(b=>b.onclick=()=>{
+  discount=+b.dataset.disc;
+  document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x===b));
+  renderBill();});
+$("payChips").innerHTML=C.payments.map((p,i)=>
+  `<button class="chip${i===0?" on":""}" data-pay="${p}">${p}</button>`).join("");
+document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{
+  payment=b.dataset.pay;
+  document.querySelectorAll("[data-pay]").forEach(x=>x.classList.toggle("on",x===b));});
+
+function totals(){
+  let sub=0;cart.forEach((q,i)=>sub+=C.services[i][1]*q);
+  const disc=sub*discount/100;
+  return{sub,disc,grand:sub-disc};
+}
+function renderBill(){
+  const box=$("billLines");
+  if(!cart.size){
+    box.innerHTML='<div class="empty">No services yet.<br>Tap a service on the menu to start the bill.</div>';
+  }else{
+    box.innerHTML=[...cart.entries()].map(([i,q])=>
+      `<div class="line"><div class="nm"><b>${C.services[i][0]}</b><span>${fmt(C.services[i][1])} each</span></div>
+       <div class="qty"><button data-dec="${i}" aria-label="One less ${C.services[i][0]}">−</button><b>${q}</b>
+       <button data-inc="${i}" aria-label="One more ${C.services[i][0]}">+</button></div>
+       <b class="amt" style="font-size:16px">${fmt(C.services[i][1]*q)}</b></div>`).join("");
+    document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.inc;cart.set(i,cart.get(i)+1);renderBill();});
+    document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.dec,q=cart.get(i)-1;
+      if(q<=0)cart.delete(i);else cart.set(i,q);
+      renderBill();});
+  }
+  const t=totals();
+  $("tSub").textContent=fmt(t.sub);
+  $("tDisc").textContent="− "+fmt(t.disc);
+  $("tGrand").textContent=fmt(t.grand);
+  $("barTotal").textContent=fmt(t.grand);
+  renderMenu();
+}
+function clearBill(){
+  cart.clear();discount=0;
+  document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x.dataset.disc==="0"));
+  renderBill();
+}
+$("clearBtn").onclick=clearBill;
+
+function checkout(){
+  if(!cart.size){alert("Add a service first — tap any service on the menu.");return;}
+  const t=totals();
+  $("rMeta").textContent=$("custName").value+" · served by "+$("staffSel").value;
+  $("rLines").innerHTML=[...cart.entries()].map(([i,q])=>
+    `<div class="row"><span>${C.services[i][0]} × ${q}</span><b>${fmt(C.services[i][1]*q)}</b></div>`).join("");
+  $("rDisc").textContent="− "+fmt(t.disc);
+  $("rTotal").textContent=fmt(t.grand);
+  $("rPay").textContent="Paid by "+payment+" · Thank you for visiting";
+  today+=t.grand;custToday+=1;
+  closing[C.payments.indexOf(payment)]+=t.grand;
+  const si=C.staff.findIndex(s=>s[0]===$("staffSel").value);
+  if(si>=0)staffSales[si]+=t.grand;
+  renderDash();renderClosing();renderStaff();
+  $("modal").classList.add("on");
+}
+$("checkoutBtn").onclick=checkout;
+$("barCheckout").onclick=checkout;
+$("rClose").onclick=()=>$("modal").classList.remove("on");
+$("rNew").onclick=()=>{$("modal").classList.remove("on");clearBill();};
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("on");});
+
+/* Dashboard / closing / staff */
+function splitHTML(){
+  return C.payments.map((p,i)=>
+    `<div class="row"><b>${p}</b><span class="amt">${fmt(closing[i])}</span></div>`).join("");
+}
+function renderDash(){
+  $("dSales").textContent=fmt(today);
+  $("dCust").textContent=custToday;
+  $("dDue").textContent=fmt(C.due);
+  $("dashSplit").innerHTML=splitHTML();
+}
+function renderClosing(){
+  const total=closing.reduce((a,b)=>a+b,0);
+  const exp=expenses.reduce((a,e)=>a+e[1],0);
+  $("closeList").innerHTML=splitHTML();
+  $("closeTotal").textContent=fmt(total);
+  $("expTotal").textContent="− "+fmt(exp);
+  $("netTotal").textContent=fmt(total-exp);
+  $("expList").innerHTML=expenses.map(e=>
+    `<div class="row"><span class="sub" style="margin:0">${e[0]}</span><b>− ${fmt(e[1])}</b></div>`).join("");
+}
+function renderStaff(){
+  $("staffList").innerHTML=C.staff.map((s,i)=>
+    `<div class="row"><div><b>${s[0]}</b><span class="sub">Sales today ${fmt(staffSales[i])} · ${s[2]}% commission</span></div>
+     <span class="amt">${fmt(staffSales[i]*s[2]/100)}</span></div>`).join("");
+}
+
+/* Bookings — confirm toggle, salon confirms by WhatsApp/phone */
+$("apptList").innerHTML=C.appts.map((a,i)=>
+  `<div class="row apptrow"><div><b>${a[0]} · ${a[1]}</b>
+   <span class="sub">${a[2]} with ${a[3]} · awaiting salon confirmation</span></div>
+   <button class="btn small ghost" data-appt="${i}" aria-pressed="false">Confirm via WhatsApp / phone</button></div>`).join("");
+document.querySelectorAll("[data-appt]").forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute("aria-pressed")==="true";
+  b.setAttribute("aria-pressed",String(!on));
+  b.textContent=on?"Confirm via WhatsApp / phone":"✓ Confirmed by salon";
+  b.classList.toggle("done",!on);
+  b.classList.toggle("ghost",on);
+  const sub=b.parentElement.querySelector(".sub");
+  sub.textContent=sub.textContent.replace(on?"confirmed by salon":"awaiting salon confirmation",
+    on?"awaiting salon confirmation":"confirmed by salon");
+});
+
+/* Customers */
+function renderClients(q=""){
+  const list=C.clients.filter(c=>c[0].toLowerCase().includes(q.toLowerCase()));
+  $("custList").innerHTML=list.map(c=>
+    `<div class="row"><div><b>${c[0]}</b><span class="sub">${c[1]} · ${c[2]}</span></div>
+     ${c[3]>0?`<span class="pill">Due ${fmt(c[3])}</span>`:'<span class="pill paid">Paid up</span>'}</div>`).join("")
+    ||'<div class="empty">No customer matches that search.</div>';
+}
+$("custSearch").oninput=e=>renderClients(e.target.value);
+renderClients();
+
+/* Expenses */
+$("expBtn").onclick=()=>{
+  const n=$("expName").value.trim(),a=parseFloat($("expAmt").value);
+  if(!n||!(a>0)){alert("Write the expense and an amount first.");return;}
+  expenses.push([n,a]);$("expName").value="";$("expAmt").value="";
+  renderClosing();
+};
+
+/* Week chart + reports */
+const days=["Sat","Sun","Mon","Tue","Wed","Thu","Today"],mx=Math.max(...C.week);
+function chartHTML(){
+  return C.week.map((v,i)=>
+    `<div class="col${i===6?" today":""}"><span class="val">${v.toLocaleString("en-US")}</span>
+     <div class="barv" style="height:${Math.max(4,Math.round(v/mx*118))}px"></div></div>`).join("");
+}
+function daysHTML(){
+  return days.map((d,i)=>`<span class="${i===6?"today":""}">${d}</span>`).join("");
+}
+$("dashChart").innerHTML=chartHTML();$("dashDays").innerHTML=daysHTML();
+$("repChart").innerHTML=chartHTML();$("repDays").innerHTML=daysHTML();
+$("repRows").innerHTML=C.week.map((v,i)=>
+  `<div class="row"><b>${days[i]}</b><span class="amt">${fmt(v)}</span></div>`).join("")
+  +`<div class="row"><b>Week total</b><span class="amt" style="color:var(--gold)">${fmt(C.week.reduce((a,b)=>a+b,0))}</span></div>`;
+$("csvBtn").onclick=()=>{
+  const rows=[["Day","Sales ("+C.cur+")"],...C.week.map((v,i)=>[days[i],v])];
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));
+  a.download="salonpos-report.csv";a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+renderBill();renderDash();renderClosing();renderStaff();
+
+/* Deep links: ?tab=pos|appts|customers|staff|closing|reports (&receipt=1 for a receipt) */
+const params=new URLSearchParams(location.search);
+const startTab=params.get("tab");
+show(TABS.some(([k])=>k===startTab)?startTab:"dashboard");
+if(params.get("receipt")==="1"){
+  show("pos");
+  cart.set(2,1); /* Keratin Treatment */
+  cart.set(3,1); /* Glow Facial */
+  renderBill();
+  checkout();
+}
+</script>
+</body></html>
