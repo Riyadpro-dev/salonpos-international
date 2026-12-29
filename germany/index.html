@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Klarheit — SalonPOS (Deutschland)</title>
+<meta name="description" content="Salonumsatz, Pakete und Provisionen in Euro — inklusive MwSt., Karten- und Wallet-Zahlungen erfasst, der Tag auf einem Bildschirm abgeschlossen.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);padding-bottom:124px;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+img,svg{max-width:100%}
+.strip{background:var(--strip-bg);color:var(--strip-fg);font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{position:sticky;top:0;z-index:40;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:var(--header-border)}
+.hwrap{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:58px}
+.mark{width:38px;height:38px;flex:none;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:20px;border-radius:var(--mark-radius)}
+.hname{min-width:0;flex:1;line-height:1.15}
+.hname b{font-family:var(--serif);font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.hname small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.badge{flex:none;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--badge-fg);background:var(--badge-bg);border:var(--badge-border);border-radius:999px;padding:6px 11px}
+.rail{display:none}
+.topnav{display:none}
+main{max-width:1180px;margin:auto;padding:22px 18px 10px}
+.view{display:none}.view.on{display:block}
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+h1.greet{font-family:var(--serif);font-weight:500;font-size:clamp(38px,10vw,74px);line-height:1.0;margin:10px 0 8px}
+h1.greet em{font-style:italic;color:var(--accent)}
+.lede{font-size:15px;line-height:1.6;color:var(--muted);max-width:560px}
+h2.sec{font-family:var(--serif);font-weight:500;font-size:clamp(31px,7.6vw,52px);line-height:1.05;margin:8px 0 8px}
+h2.sec em{font-style:italic;color:var(--accent)}
+.hint{font-size:14.5px;line-height:1.6;color:var(--muted);max-width:620px}
+h3.sub{font-family:var(--serif);font-weight:600;font-size:21px;margin:28px 0 4px}
+.note-line{font-size:11.5px;color:var(--muted);letter-spacing:.04em;margin-top:8px;line-height:1.55}
+.sec-head{display:flex;align-items:flex-start;gap:14px}
+.sec-num{font-family:var(--serif);font-style:italic;font-size:clamp(32px,7.6vw,50px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--accent);flex:none;padding-top:6px}
+.rule{height:2px;background:var(--ink);margin:20px 0;position:relative}
+.dash-grid{display:grid;gap:26px;margin-top:22px}
+.hero-card{background:var(--hero-bg);color:var(--hero-fg);border-radius:var(--hero-radius);padding:38px 26px 30px;text-align:var(--hero-align);position:relative;overflow:hidden;border:var(--hero-border)}
+.hero-card .lbl{font-size:10.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--hero-lbl)}
+.hero-num{font-family:var(--serif);font-size:clamp(42px,12vw,78px);line-height:1.08;font-weight:500;white-space:nowrap}
+.hero-card .sub{font-size:13px;color:var(--hero-sub);line-height:1.55}
+.stat-row{display:flex;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.stat{flex:1;min-width:0;padding:14px 12px 14px 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:14px}
+.stat b{font-family:var(--serif);font-weight:600;font-size:clamp(17px,4.8vw,26px);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
+.hbars{margin-top:16px;display:grid;gap:9px}
+.hbar{display:grid;grid-template-columns:52px 1fr 92px;align-items:center;gap:12px}
+.hbar .d{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden}
+.hbar .track{height:22px;background:var(--accent-soft);border-radius:var(--bar-radius);overflow:hidden}
+.hbar .fill{height:100%;background:var(--accent);border-radius:var(--bar-radius);min-width:6px}
+.hbar .v{font-family:var(--serif);font-weight:700;font-size:15px;text-align:right;white-space:nowrap}
+.hbar.today .d{color:var(--accent2)}
+.hbar.today .fill{background:var(--accent2)}
+.stack{display:flex;height:26px;border-radius:var(--stack-radius);overflow:hidden;margin:16px 0 6px;border:1px solid var(--line)}
+.stack div{min-width:3px}
+.split-row{display:grid;grid-template-columns:14px 1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.split-row:last-child{border-bottom:0}
+.split-row .dot{width:12px;height:12px;border-radius:var(--dot-radius)}
+.split-row .nm{font-family:var(--serif);font-size:17.5px}
+.split-row .nm small{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:1px}
+.split-row .amt{font-family:var(--serif);font-size:18.5px;font-weight:700;white-space:nowrap}
+.posgrid{display:grid;gap:8px;margin-top:20px}
+.tiles{display:grid;grid-template-columns:var(--tiles-cols);gap:12px}
+.tile{text-align:left;background:var(--paper);border:var(--tile-border);border-radius:var(--tile-radius);padding:var(--tile-pad);color:var(--ink);position:relative;min-height:var(--tile-minh);display:flex;flex-direction:column;transition:transform .08s;box-shadow:var(--tile-shadow)}
+.tile:active{transform:scale(.98)}
+.tile .tn{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:14px}
+.tile .nm{font-family:var(--serif);font-size:19px;line-height:1.22;margin-top:3px}
+.tile .dur{font-size:11.5px;color:var(--muted);margin-top:3px}
+.tile .foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tile .price{font-family:var(--serif);font-size:18.5px;font-weight:700;white-space:nowrap}
+.tile .plus{flex:none;width:36px;height:36px;border-radius:var(--plus-radius);background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px;line-height:1}
+.tile.inbill{background:var(--accent);border-color:var(--accent);color:#fff}
+.tile.inbill .tn{color:rgba(255,255,255,.75)}.tile.inbill .dur{color:rgba(255,255,255,.85)}
+.tile.inbill .plus{background:#fff;color:var(--accent)}
+.tile .qtybadge{position:absolute;top:14px;right:14px;background:var(--accent2);color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;min-width:28px;height:24px;display:none;place-items:center;padding:0 7px}
+.tile.inbill .qtybadge{display:grid}
+.bill{background:var(--paper);border:var(--bill-border);border-radius:var(--bill-radius);padding:22px 20px 24px;margin-top:26px;box-shadow:var(--bill-shadow)}
+.bill h3{font-family:var(--serif);font-weight:600;font-size:24px;text-align:center}
+.bill .bill-sub{text-align:center;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:5px 0 4px}
+label{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:block;margin:17px 0 7px}
+input,select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:var(--input-radius);background:var(--bg);color:var(--ink);font-size:16px;min-height:48px;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.line{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.line .nm{flex:1;min-width:0}
+.line .nm b{font-family:var(--serif);font-weight:600;font-size:17px;display:block;line-height:1.3}
+.line .nm span{color:var(--muted);font-size:12.5px}
+.line .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.line .lamt{font-family:var(--serif);font-weight:700;font-size:17.5px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-size:19px;line-height:1}
+.qty b{min-width:18px;text-align:center;font-size:16px}
+.empty{color:var(--muted);padding:24px 6px;text-align:center;line-height:1.6;font-family:var(--serif);font-style:italic;font-size:16.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 16px;border-radius:var(--chip-radius);font-weight:700;font-size:14px;min-height:44px}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.totals{margin-top:17px;border-top:1.5px solid var(--ink);padding-top:10px}
+.totals .trow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14.5px;color:var(--muted)}
+.totals .trow b{color:var(--ink);white-space:nowrap}
+.totals .trow.vat{font-size:13px}
+.totals .grand-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--accent);margin-top:9px;padding-top:12px}
+.totals .grand-row span{font-family:var(--serif);font-size:17.5px}
+.grand{font-family:var(--serif);font-size:32px;font-weight:700;white-space:nowrap}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:var(--btn-radius);padding:14px 24px;font-weight:800;font-size:15.5px;min-height:52px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.small{padding:11px 18px;min-height:46px;font-size:14px}
+.bill-actions{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}
+.bill-actions .btn{flex:1;min-width:130px}
+.erow{display:flex;align-items:center;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.erow:last-child{border-bottom:0}
+.erow .main{flex:1;min-width:0}
+.erow .main b{font-family:var(--serif);font-weight:600;font-size:18px;display:block;line-height:1.3}
+.erow .main span{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:2px;overflow-wrap:break-word}
+.erow .amt{font-family:var(--serif);font-size:19px;font-weight:700;white-space:nowrap;text-align:right}
+.erow .amt small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
+.avatar{flex:none;width:46px;height:46px;border-radius:var(--avatar-radius);background:var(--accent-soft);border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:19px}
+.pill{flex:none;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.pill.due{background:var(--due-bg);color:var(--due-fg);border:1px solid var(--accent2)}
+.pill.paid{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.time{flex:none;width:56px;font-family:var(--serif);font-size:19px;font-weight:600;color:var(--accent)}
+.appt{flex-wrap:wrap}
+.appt .btn{flex:1 1 100%}
+.appt .btn.done{background:var(--ink);border-color:var(--ink);color:#fff}
+.search-wrap{margin:18px 0 6px}
+.day-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--ink);margin-top:6px;padding:16px 2px 4px}
+.day-total span{font-family:var(--serif);font-size:18.5px}
+.day-total b{font-family:var(--serif);font-size:29px;white-space:nowrap}
+.exp-form{display:grid;gap:10px;margin-top:8px}
+.exp-form .exp-row2{display:flex;gap:10px}
+.exp-form .exp-row2 input{flex:1;min-width:0}
+.exp-form .exp-row2 .btn{flex:none}
+@media(min-width:560px){.exp-form{grid-template-columns:2fr 1fr auto}.exp-form .exp-row2{display:contents}}
+.report-table{width:100%;border-collapse:collapse;margin-top:20px}
+.report-table th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-align:left;padding:10px 4px;border-bottom:2px solid var(--ink)}
+.report-table td{padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.report-table td:last-child,.report-table th:last-child{text-align:right;font-family:var(--serif);font-weight:700;white-space:nowrap}
+.report-table tr.today td{color:var(--accent2);font-weight:700}
+footer{max-width:1180px;margin:auto;padding:26px 18px 30px;color:var(--muted);font-size:12.5px;line-height:1.65;border-top:1px solid var(--line);margin-top:32px}
+footer .fmark{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--accent);display:block;margin-bottom:6px}
+.dock{position:fixed;left:var(--dock-left);right:var(--dock-right);bottom:var(--dock-bottom);z-index:50;background:var(--dock-bg);display:grid;grid-template-columns:repeat(7,1fr);padding:6px 2px calc(6px + env(safe-area-inset-bottom));border-radius:var(--dock-radius);border:var(--dock-border);box-shadow:var(--dock-shadow)}
+.dock button{background:none;border:0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--dock-fg);border-radius:12px;padding:4px 0}
+.dock .ic{font-size:17px;line-height:1;font-family:var(--serif)}
+.dock .lb{font-size:10px;font-weight:800;line-height:1.1;white-space:nowrap}
+.dock button.on{color:var(--dock-on)}
+.dock button.on .ic{color:var(--dock-ic-on)}
+.dock button.on .lb{box-shadow:inset 0 -2px 0 var(--accent);padding-bottom:2px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(var(--bar-bottom) + env(safe-area-inset-bottom));z-index:49;max-width:640px;margin:auto;background:var(--accent);color:#fff;border-radius:18px;padding:11px 12px 11px 18px;display:none;align-items:center;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.bar.show{display:flex}
+.bar small{color:rgba(255,255,255,.8);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block}
+.bar .bt{font-family:var(--serif);font-size:24px;font-weight:700;white-space:nowrap}
+.bar .btn{margin-left:auto;flex:none;min-height:50px;background:#fff;color:var(--accent)}
+.modal{position:fixed;inset:0;background:rgba(18,17,12,.62);z-index:70;display:none;place-items:center;padding:14px}
+.modal.on{display:grid}
+.receipt{background:var(--paper);color:var(--ink);width:100%;max-width:430px;border-radius:var(--receipt-radius);padding:38px 26px 24px;max-height:90dvh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.receipt .rmark{text-align:center;color:var(--accent);font-size:17px}
+.receipt h2{font-family:var(--serif);font-weight:600;font-size:25px;text-align:center;margin-top:2px}
+.receipt .c{text-align:center;color:var(--muted);font-size:13px;margin:5px 0 16px;line-height:1.6}
+.receipt .rrow{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.receipt .rrow b{white-space:nowrap;font-family:var(--serif)}
+.receipt .rrow.vat{font-size:13.5px;color:var(--muted)}
+.receipt .rtotal{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:2px solid var(--accent);margin-top:10px;padding-top:14px}
+.receipt .rtotal span{font-family:var(--serif);font-size:17.5px}
+.receipt .rtotal b{font-family:var(--serif);font-size:29px;white-space:nowrap}
+.receipt .ractions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.receipt .ractions .btn{flex:1;min-width:120px}
+@media(min-width:920px){
+ main{padding:38px 36px 16px}
+ .dash-grid{grid-template-columns:1fr 1.15fr;gap:52px;align-items:start}
+ .posgrid{grid-template-columns:1.3fr 1fr;gap:52px;align-items:start}
+ .tiles{gap:16px}
+ .bill{margin-top:0;position:sticky;top:28px}
+ .appt{flex-wrap:nowrap}.appt .btn{flex:none}
+ footer{padding-left:36px;padding-right:36px}
+ body{padding-bottom:60px}
+ .dock{display:none!important}.bar{display:none!important}
+ .topnav{display:flex;justify-content:center;gap:6px;border-top:1px solid var(--line);padding:0 16px;flex-wrap:wrap}
+ .topnav button{background:none;border:0;border-bottom:3px solid transparent;padding:13px 15px 11px;font-family:var(--serif);font-size:15.5px;color:var(--muted);min-height:48px}
+ .topnav button.on{color:var(--ink);border-bottom-color:var(--accent)}
+}
+@media(max-width:400px){
+ main{padding-left:15px;padding-right:15px}
+ .stat{padding-right:8px}.stat+.stat{padding-left:10px}
+ .tile{padding:var(--tile-pad-sm)}
+ .tile .nm{font-size:17.5px}.tile .price{font-size:17px}
+ .hbar{grid-template-columns:46px 1fr 84px;gap:9px}
+ .dock .lb{font-size:9.5px}
+ .bar .bt{font-size:21px}.bar .btn{padding:13px 16px}
+ .hero-card{padding:32px 18px 26px}
+}
+
+:root{--bg:#f2efe6;--paper:#fffdf4;--ink:#141310;--accent:#d63a2f;--accent2:#1d4ed8;--accent-soft:#f6e3c8;
+--line:#141310;--muted:#5c584c;--serif:'Helvetica Neue',Helvetica,Arial,sans-serif;
+--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+--strip-bg:#141310;--strip-fg:#f5c518;--header-bg:#f2efe6;--header-border:3px solid #141310;
+--mark-radius:0;--badge-bg:#f5c518;--badge-fg:#141310;--badge-border:2px solid #141310;
+--hero-bg:#f5c518;--hero-fg:#141310;--hero-radius:0;--hero-align:left;--hero-border:3px solid #141310;
+--hero-lbl:#d63a2f;--hero-sub:#3d3a2e;--bar-radius:0;--stack-radius:0;--dot-radius:0;
+--tiles-cols:1fr 1fr;--tile-border:2.5px solid #141310;--tile-radius:0;--tile-pad:20px 16px 16px;--tile-pad-sm:16px 13px 13px;
+--tile-minh:150px;--tile-shadow:6px 6px 0 #141310;--plus-radius:0;
+--bill-border:3px solid #141310;--bill-radius:0;--bill-shadow:8px 8px 0 #d63a2f;
+--input-radius:0;--chip-radius:0;--btn-radius:0;--avatar-radius:0;
+--due-bg:#f6e3c8;--due-fg:#8a5a00;--receipt-radius:0;
+--dock-bg:#141310;--dock-fg:#a49d88;--dock-on:#ffffff;--dock-ic-on:#f5c518;--dock-left:0;--dock-right:0;
+--dock-bottom:0;--dock-radius:0;--dock-border:0;--dock-shadow:none;--bar-bottom:84px}
+h1.greet,h2.sec{font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+h1.greet em,h2.sec em{font-style:normal;color:#d63a2f}
+.eyebrow{color:#1d4ed8}
+.tile .tn{font-style:normal;font-weight:800}
+.sec-num{-webkit-text-stroke:2px #d63a2f}
+.chip{border:2px solid #141310}.btn{border:2.5px solid #141310}
+input,select{border:2px solid #141310;background:#fffdf4}
+</style></head>
+<body>
+<div class="strip">Berlin ✦ Euro € ✦ MwSt. inklusive ✦ Karte &amp; Wallet bereit</div>
+<header><div class="hwrap">
+ <div class="mark">K</div>
+ <div class="hname"><b>Studio Klarheit</b><small>Berlin · Deutschland</small></div>
+ <span class="badge">€ · INKL. MWST.</span>
+</div><nav class="topnav" id="topNav" aria-label="Sections"></nav></header>
+<aside class="rail" id="rail" aria-label="Sections"></aside>
+<main>
+<section class="view" id="v-dashboard">
+ <p class="eyebrow">SalonPOS · Deutschland · Berlin</p>
+ <h1 class="greet">Guten Morgen,<br><em>Klarheit.</em></h1>
+ <p class="lede">Jeder Verkauf, jedes Paket, jede Provision — ein ruhiger Bildschirm, in Euro, MwSt. bereits inklusive.</p>
+ <div class="dash-grid">
+  <div>
+   <div class="hero-card">
+    <p class="lbl">Umsatz heute · inkl. MwSt.</p>
+    <div class="hero-num" id="dSales"></div>
+    <p class="sub">Karte, Apple Pay, Google Pay und Bar — bereits getrennt für den Tagesabschluss.</p>
+   </div>
+   <div class="stat-row">
+    <div class="stat"><b id="dCust"></b><span>Kundinnen heute</span></div>
+    <div class="stat"><b id="dDue"></b><span>Paket offen</span></div>
+    <div class="stat"><b>Balayage</b><span>Top-Leistung</span></div>
+   </div>
+  </div>
+  <div>
+   <h3 class="sub" style="margin-top:2px">Die Woche bisher</h3>
+   <p class="note-line">Umsatz pro Tag, Euro inkl. MwSt.</p>
+   <div class="hbars" id="dashBars"></div>
+   <h3 class="sub">So wurde heute gezahlt</h3>
+   <p class="note-line">Dieselbe Aufteilung wie beim Tagesabschluss</p>
+   <div class="stack" id="dashStack"></div>
+   <div id="dashSplit"></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-pos">
+ <div class="sec-head"><span class="sec-num">02</span><div>
+ <p class="eyebrow">Kasse · Preise in €, inkl. MwSt.</p>
+ <h2 class="sec">Leistung tippen,<br><em>Rechnung steht.</em></h2></div></div>
+ <div class="posgrid">
+  <div><div class="tiles" id="svcTiles"></div>
+   <p class="note-line">Tippen Sie auf eine Leistung, um sie zur Rechnung hinzuzufügen. Alle Preise inkl. 19 % MwSt.</p></div>
+  <div class="bill">
+   <h3>Aktuelle Rechnung</h3>
+   <p class="bill-sub">Studio Klarheit · Berlin</p>
+   <label for="custName">Name der Kundin</label>
+   <input id="custName" value="Laufkundin">
+   <label for="staffSel">Bedient von</label>
+   <select id="staffSel"></select>
+   <div id="billLines"></div>
+   <label>Rabatt</label>
+   <div class="chips" id="discChips"></div>
+   <label>Zahlungsart</label>
+   <div class="chips" id="payChips"></div>
+   <div class="totals">
+    <div class="trow"><span>Zwischensumme (inkl. MwSt.)</span><b id="tSub"></b></div>
+    <div class="trow"><span>Rabatt</span><b id="tDisc"></b></div>
+    <div class="grand-row"><span>Gesamt inkl. MwSt.</span><span class="grand" id="tGrand"></span></div>
+    <div class="trow vat"><span>Nettobetrag (ohne MwSt.)</span><b id="tNet"></b></div>
+    <div class="trow vat"><span>davon MwSt. (19 %)</span><b id="tVat"></b></div>
+   </div>
+   <div class="bill-actions">
+    <button class="btn" id="checkoutBtn">Abkassieren</button>
+    <button class="btn ghost" id="clearBtn">Neue Rechnung</button>
+   </div>
+   <p class="note-line">Karten- und Wallet-Zahlungen werden hier erfasst — die Zahlung selbst läuft über das eigene Terminal des Salons.</p>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-appts">
+ <div class="sec-head"><span class="sec-num">03</span><div>
+ <p class="eyebrow">Termine · Heute</p>
+ <h2 class="sec">Termine <em>heute</em></h2></div></div>
+ <p class="hint">Die Kundin wählt einen Termin, der Salon bestätigt per Telefon oder Nachricht — vorher wird der Kundin nichts versprochen.</p>
+ <div class="rule"></div>
+ <div id="apptList"></div>
+</section>
+
+<section class="view" id="v-customers">
+ <div class="sec-head"><span class="sec-num">04</span><div>
+ <p class="eyebrow">Kundinnen &amp; Pakete</p>
+ <h2 class="sec">Sitzungen übrig, <em>offene Beträge</em></h2></div></div>
+ <p class="hint">Sichtbar, bevor die Kundin Platz nimmt — kein Notizbuch, kein Raten.</p>
+ <div class="search-wrap"><input id="custSearch" placeholder="Kundin suchen…" aria-label="Kundin suchen…"></div>
+ <div id="custList"></div>
+ <div class="day-total"><span>Pakete offen gesamt</span><b id="custDueTotal"></b></div>
+</section>
+
+<section class="view" id="v-staff">
+ <div class="sec-head"><span class="sec-num">05</span><div>
+ <p class="eyebrow">Team · Heute</p>
+ <h2 class="sec">Provision, <em>ohne Diskussion</em></h2></div></div>
+ <p class="hint">Die Provision wächst mit jeder Rechnung — am Zahltag ist sie ein Ausdruck, keine Debatte.</p>
+ <div class="rule"></div>
+ <div id="staffList"></div>
+ <div class="day-total"><span>Provision gesamt</span><b id="staffTotal"></b></div>
+</section>
+
+<section class="view" id="v-closing">
+ <div class="sec-head"><span class="sec-num">06</span><div>
+ <p class="eyebrow">Tagesabschluss</p>
+ <h2 class="sec">Tag abschließen, <em>in Ruhe</em></h2></div></div>
+ <p class="hint">Kasse gegen jede Zahlungsart zählen, dann den Tag abschließen. Die MwSt. des Tages ist für Ihre Unterlagen bereits summiert.</p>
+ <div class="stack" id="closeStack"></div>
+ <div id="closeList"></div>
+ <div class="day-total"><span>Tagessumme inkl. MwSt.</span><b id="closeTotal"></b></div>
+ <div class="totals" style="border-top:0;margin-top:2px">
+  <div class="trow vat"><span>Nettobetrag (ohne MwSt.)</span><b id="closeNet"></b></div>
+  <div class="trow vat"><span>davon MwSt. (19 %)</span><b id="closeVat"></b></div>
+ </div>
+ <h3 class="sub">Ausgaben</h3>
+ <label for="expName">Ausgabe hinzufügen</label>
+ <div class="exp-form">
+  <input id="expName" placeholder="z. B. Farbvorrat">
+  <div class="exp-row2">
+   <input id="expAmt" type="number" min="0" step="0.01" placeholder="€ Betrag">
+   <button class="btn small" id="expBtn">Hinzufügen</button>
+  </div>
+ </div>
+ <div id="expList"></div>
+ <div class="day-total" id="expTotalRow" style="display:none"><span>Ausgaben heute</span><b id="expTotal"></b></div>
+</section>
+
+<section class="view" id="v-reports">
+ <div class="sec-head"><span class="sec-num">07</span><div>
+ <p class="eyebrow">Berichte · Diese Woche</p>
+ <h2 class="sec">Die Woche <em>auf einen Blick</em></h2></div></div>
+ <p class="hint">Umsatz dieser Woche in Euro, inkl. MwSt. Der Export hält die Daten des Salons in den Händen des Salons.</p>
+ <div class="hbars" id="repBars" style="margin-top:20px"></div>
+ <table class="report-table"><thead><tr><th>Tag</th><th>Umsatz (€ inkl. MwSt.)</th></tr></thead><tbody id="repTable"></tbody></table>
+ <div style="margin-top:22px"><button class="btn" id="csvBtn">CSV exportieren</button></div>
+</section>
+</main>
+
+<footer>
+ <span class="fmark">Studio Klarheit — Berlin</span>
+ Studio Klarheit, Berlin. Namen, Preise und Summen zeigen einen Salontag in Deutschland. Alle Preise inkl. 19 % MwSt. Karten- und Wallet-Zahlungen werden hier erfasst; die Zahlung selbst läuft über das eigene Terminal des Salons.
+</footer>
+
+<nav class="dock" id="dock" aria-label="Sections"></nav>
+
+<div class="bar" id="stickyBar">
+ <div><small>Rechnung inkl. MwSt.</small><span class="bt" id="barTotal"></span></div>
+ <button class="btn" id="barCheckout">Abkassieren →</button>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Beleg">
+ <div class="receipt">
+  <div class="rmark">✦</div>
+  <h2>Studio Klarheit</h2>
+  <p class="c">Berlin, Deutschland · Beleg<br><span id="rMeta"></span></p>
+  <div id="rLines"></div>
+  <div class="rrow"><span>Zwischensumme (inkl. MwSt.)</span><b id="rSub"></b></div>
+  <div class="rrow"><span>Rabatt</span><b id="rDisc"></b></div>
+  <div class="rtotal"><span>Bezahlt inkl. MwSt.</span><b id="rTotal"></b></div>
+  <div class="rrow vat"><span>Nettobetrag (ohne MwSt.)</span><b id="rNet"></b></div>
+  <div class="rrow vat"><span>davon MwSt. (19 %)</span><b id="rVat"></b></div>
+  <p class="c" id="rPay" style="margin-top:14px"></p>
+  <div class="ractions">
+   <button class="btn" id="rNew">Neue Rechnung</button>
+   <button class="btn ghost" id="rClose">✕</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const TAX_RATE=0.19;
+const LOCALE="de-DE",CURRENCY="EUR";
+const C={"payments": ["Karte", "Apple Pay", "Google Pay", "Bar"], "pay_colors": ["#d63a2f", "#141310", "#1d4ed8", "#f5c518"], "services": [["Schnitt & Styling", 54, "60 Min."], ["Balayage", 142, "2 Std. 30"], ["Komplettfärbung", 92, "1 Std. 45"], ["Keratin-Glättung", 175, "2 Std."], ["Gesichtsbehandlung", 82, "75 Min."], ["Maniküre", 39, "45 Min."], ["Pediküre", 48, "60 Min."], ["Brautstyling", 210, "Nach Termin"]], "today": 2405, "customers_today": 21, "due": 310, "closing": [1215, 468, 202, 520], "week": [1580, 1720, 1865, 1650, 2140, 2775, 2405], "clients": [["Lena R.", "+49 170 ••• 4418", "Balayage-Paket · 2 Sitzungen übrig", 170], ["Mia S.", "+49 171 ••• 9031", "Gesichts-Kur · 4 Sitzungen übrig", 0], ["Emma L.", "+49 172 ••• 1764", "Keratin-Pflege · 1 Sitzung übrig", 140], ["Hanna D.", "+49 173 ••• 5509", "Kein Paket", 0]], "staff": [["Jonas", 1080, 12], ["Lea", 815, 10], ["Marta", 510, 10]], "appts": [["09:30", "Lena R.", "Balayage", "Lea"], ["11:00", "Mia S.", "Gesichtsbehandlung", "Marta"], ["14:00", "Emma L.", "Keratin-Glättung", "Jonas"], ["16:30", "Hanna D.", "Schnitt & Styling", "Lea"]]};
+const L={"tabs": [["Start", "Übersicht"], ["Kasse", "Kasse / Rechnung"], ["Termine", "Termine"], ["Kunden", "Kundinnen"], ["Team", "Team"], ["Abschluss", "Abschluss"], ["Berichte", "Berichte"]], "days": ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "Heute"], "of_today": "von heute", "booked": "gebucht", "confirm_btn": "Per Telefon / Nachricht bestätigen", "confirmed": "✓ Mit Kundin bestätigt", "with_word": "bei", "due_word": "Offen", "paid_up": "Bezahlt", "sales_today": "Umsatz heute", "commission": "Provision", "expense": "Ausgabe", "paid_by": "Bezahlt per", "thanks": "Vielen Dank für Ihren Besuch", "empty_bill": "Noch keine Leistung —<br>tippen Sie oben auf eine Leistung.", "empty_search": "Keine Kundin passt zu dieser Suche.", "each_incl": "je · inkl. MwSt.", "alert_service": "Zuerst eine Leistung hinzufügen — tippen Sie auf eine Leistung in der Liste.", "alert_expense": "Bitte Ausgabe und Betrag eintragen.", "served_by": "Bedient von", "sales_col": "Umsatz (€ inkl. MwSt.)"};
+const fmt=n=>new Intl.NumberFormat(LOCALE,{style:"currency",currency:CURRENCY}).format(n);
+const $=id=>document.getElementById(id);
+const taxOf=gross=>{const net=gross/(1+TAX_RATE);return{net,tax:gross-net};};
+let cart=new Map(),discount=0,payment=C.payments[0],today=C.today,closing=[...C.closing],
+    custToday=C.customers_today,staffSales=C.staff.map(s=>s[1]),expenses=[];
+const ROMAN=["I","II","III","IV","V","VI","VII","VIII"];
+const KEYS=["dashboard","pos","appts","customers","staff","closing","reports"];
+const ICONS=["⌂","✦","◷","♡","✿","☾","≣"];
+$("dock").innerHTML=KEYS.map((k,i)=>
+ `<button data-tab="${k}" aria-label="${L.tabs[i][1]}"><span class="ic">${ICONS[i]}</span><span class="lb">${L.tabs[i][0]}</span></button>`).join("");
+$("topNav").innerHTML=KEYS.map((k,i)=>`<button data-tab="${k}">${L.tabs[i][1]}</button>`).join("");
+$("rail").innerHTML=`<div class="rmark">K</div><div class="rname">Studio Klarheit</div>
+ <div class="rsub">Berlin · Deutschland</div>`+
+ KEYS.map((k,i)=>`<button data-tab="${k}"><span class="n">0${i+1}</span>${L.tabs[i][1]}</button>`).join("")+
+ `<div class="rfoot">€ · INKL. MWST.<br>${C.payments.join(" · ")}</div>`;
+function show(k){
+ if(!KEYS.includes(k))k="dashboard";
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+k));
+ document.querySelectorAll("[data-tab]").forEach(t=>t.classList.toggle("on",t.dataset.tab===k));
+ $("stickyBar").classList.toggle("show",k==="pos");
+ window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-tab]").forEach(t=>t.onclick=()=>show(t.dataset.tab));
+function barsHTML(){
+ const mx=Math.max(...C.week);
+ return C.week.map((v,i)=>
+  `<div class="hbar${i===6?" today":""}"><span class="d">${L.days[i]}</span>`+
+  `<div class="track"><div class="fill" style="width:${Math.max(6,Math.round(v/mx*100))}%"></div></div>`+
+  `<span class="v">${fmt(v)}</span></div>`).join("");
+}
+$("dashBars").innerHTML=barsHTML();$("repBars").innerHTML=barsHTML();
+$("repTable").innerHTML=C.week.map((v,i)=>
+ `<tr class="${i===6?"today":""}"><td>${L.days[i]}</td><td>${fmt(v)}</td></tr>`).join("");
+function stackHTML(){
+ const tot=closing.reduce((a,b)=>a+b,0)||1;
+ return C.payments.map((p,i)=>
+  `<div style="width:${(closing[i]/tot*100).toFixed(1)}%;background:${C.pay_colors[i]}" title="${p}"></div>`).join("");
+}
+function splitHTML(){
+ const tot=closing.reduce((a,b)=>a+b,0)||1;
+ return C.payments.map((p,i)=>
+  `<div class="split-row"><span class="dot" style="background:${C.pay_colors[i]}"></span>`+
+  `<span class="nm">${p}<small>${Math.round(closing[i]/tot*100)}% ${L.of_today}</small></span>`+
+  `<span class="amt">${fmt(closing[i])}</span></div>`).join("");
+}
+function renderDash(){
+ $("dSales").textContent=fmt(today);
+ $("dCust").textContent=custToday;
+ $("dDue").textContent=fmt(C.due);
+ $("dashStack").innerHTML=stackHTML();
+ $("dashSplit").innerHTML=splitHTML();
+}
+function renderClosing(){
+ $("closeStack").innerHTML=stackHTML();
+ $("closeList").innerHTML=splitHTML();
+ const tot=closing.reduce((a,b)=>a+b,0),v=taxOf(tot);
+ $("closeTotal").textContent=fmt(tot);
+ $("closeNet").textContent=fmt(v.net);
+ $("closeVat").textContent=fmt(v.tax);
+}
+$("svcTiles").innerHTML=C.services.map(([n,p,d],i)=>
+ `<button class="tile" data-svc="${i}" aria-label="${n}">
+   <span class="qtybadge" id="qb${i}"></span>
+   <span class="tn">N° ${ROMAN[i]}</span>
+   <span class="nm">${n}<span class="dur" style="display:block">${d}</span></span>
+   <span class="foot"><span class="price">${fmt(p)}</span><span class="plus">+</span></span></button>`).join("");
+document.querySelectorAll("[data-svc]").forEach(b=>b.onclick=()=>{
+ const i=+b.dataset.svc;cart.set(i,(cart.get(i)||0)+1);renderBill();});
+$("staffSel").innerHTML=C.staff.map(s=>`<option>${s[0]}</option>`).join("");
+$("discChips").innerHTML=[0,5,10,15].map(d=>
+ `<button class="chip${d===0?" on":""}" data-disc="${d}">${d}%</button>`).join("");
+document.querySelectorAll("[data-disc]").forEach(b=>b.onclick=()=>{
+ discount=+b.dataset.disc;
+ document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x===b));renderBill();});
+$("payChips").innerHTML=C.payments.map((p,i)=>
+ `<button class="chip${i===0?" on":""}" data-pay="${p}">${p}</button>`).join("");
+document.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{
+ payment=b.dataset.pay;
+ document.querySelectorAll("[data-pay]").forEach(x=>x.classList.toggle("on",x===b));});
+function totals(){
+ let sub=0;cart.forEach((q,i)=>sub+=C.services[i][1]*q);
+ const disc=sub*discount/100,grand=sub-disc,v=taxOf(grand);
+ return{sub,disc,grand,net:v.net,tax:v.tax};
+}
+function renderBill(){
+ C.services.forEach((_,i)=>{
+  const row=document.querySelector(`[data-svc="${i}"]`),q=cart.get(i)||0;
+  row.classList.toggle("inbill",q>0);$("qb"+i).textContent=q?"×"+q:"";});
+ const box=$("billLines");
+ if(!cart.size){
+  box.innerHTML='<div class="empty">'+L.empty_bill+'</div>';
+ }else{
+  box.innerHTML=[...cart.entries()].map(([i,q])=>
+   `<div class="line"><div class="nm"><b>${C.services[i][0]}</b><span>${fmt(C.services[i][1])} ${L.each_incl}</span></div>
+    <div class="right"><span class="lamt">${fmt(C.services[i][1]*q)}</span>
+    <div class="qty"><button data-dec="${i}" aria-label="-">−</button><b>${q}</b><button data-inc="${i}" aria-label="+">+</button></div>
+    </div></div>`).join("");
+  document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.inc;cart.set(i,cart.get(i)+1);renderBill();});
+  document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.dec,q=cart.get(i)-1;q<=0?cart.delete(i):cart.set(i,q);renderBill();});
+ }
+ const t=totals();
+ $("tSub").textContent=fmt(t.sub);
+ $("tDisc").textContent="− "+fmt(t.disc);
+ $("tGrand").textContent=fmt(t.grand);
+ $("tNet").textContent=fmt(t.net);
+ $("tVat").textContent=fmt(t.tax);
+ $("barTotal").textContent=fmt(t.grand);
+}
+function clearBill(){
+ cart.clear();discount=0;
+ document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x.dataset.disc==="0"));
+ renderBill();
+}
+$("clearBtn").onclick=clearBill;
+function checkout(){
+ if(!cart.size){alert(L.alert_service);return;}
+ const t=totals();
+ $("rMeta").textContent=$("custName").value+" · "+L.served_by+" "+$("staffSel").value;
+ $("rLines").innerHTML=[...cart.entries()].map(([i,q])=>
+  `<div class="rrow"><span>${C.services[i][0]} × ${q}</span><b>${fmt(C.services[i][1]*q)}</b></div>`).join("");
+ $("rSub").textContent=fmt(t.sub);
+ $("rDisc").textContent="− "+fmt(t.disc);
+ $("rTotal").textContent=fmt(t.grand);
+ $("rNet").textContent=fmt(t.net);
+ $("rVat").textContent=fmt(t.tax);
+ $("rPay").textContent=L.paid_by+" "+payment+" · "+L.thanks;
+ today+=t.grand;custToday+=1;
+ closing[C.payments.indexOf(payment)]+=t.grand;
+ const si=C.staff.findIndex(s=>s[0]===$("staffSel").value);
+ if(si>=0){staffSales[si]+=t.grand;renderStaff();}
+ renderDash();renderClosing();
+ $("modal").classList.add("on");
+}
+$("checkoutBtn").onclick=checkout;$("barCheckout").onclick=checkout;
+$("rClose").onclick=()=>$("modal").classList.remove("on");
+$("rNew").onclick=()=>{$("modal").classList.remove("on");clearBill();};
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").classList.remove("on");});
+$("apptList").innerHTML=C.appts.map((a,i)=>
+ `<div class="erow appt"><span class="time">${a[0]}</span>
+  <div class="main"><b>${a[1]}</b><span>${a[2]} ${L.with_word} ${a[3]} · ${L.booked}</span></div>
+  <button class="btn small ghost" data-appt="${i}" aria-pressed="false">${L.confirm_btn}</button></div>`).join("");
+document.querySelectorAll("[data-appt]").forEach(b=>b.onclick=()=>{
+ const done=b.classList.toggle("done");
+ b.textContent=done?L.confirmed:L.confirm_btn;
+ b.setAttribute("aria-pressed",done);});
+function renderClients(q=""){
+ const list=C.clients.filter(c=>(c[0]+" "+c[2]).toLowerCase().includes(q.toLowerCase()));
+ $("custList").innerHTML=list.map(c=>
+  `<div class="erow"><span class="avatar">${c[0][0]}</span>
+   <div class="main"><b>${c[0]}</b><span>${c[1]} · ${c[2]}</span></div>
+   ${c[3]>0?`<span class="pill due">${L.due_word} ${fmt(c[3])}</span>`:'<span class="pill paid">'+L.paid_up+'</span>'}</div>`).join("")
+  ||'<div class="empty">'+L.empty_search+'</div>';
+}
+$("custDueTotal").textContent=fmt(C.due);
+$("custSearch").oninput=e=>renderClients(e.target.value);
+renderClients();
+function renderStaff(){
+ $("staffList").innerHTML=C.staff.map((s,i)=>
+  `<div class="erow"><span class="avatar">${s[0][0]}</span>
+   <div class="main"><b>${s[0]}</b><span>${L.sales_today} ${fmt(staffSales[i])} · ${s[2]}% ${L.commission}</span></div>
+   <span class="amt">${fmt(staffSales[i]*s[2]/100)}<small>${L.commission}</small></span></div>`).join("");
+ $("staffTotal").textContent=fmt(C.staff.reduce((sum,s,i)=>sum+staffSales[i]*s[2]/100,0));
+}
+renderStaff();
+$("expBtn").onclick=()=>{
+ const n=$("expName").value.trim(),a=parseFloat($("expAmt").value);
+ if(!n||!(a>0)){alert(L.alert_expense);return;}
+ expenses.push([n,a]);$("expName").value="";$("expAmt").value="";
+ $("expList").innerHTML=expenses.map(e=>
+  `<div class="erow"><div class="main"><b style="font-size:16.5px">${e[0]}</b><span>${L.expense}</span></div>
+   <span class="amt">− ${fmt(e[1])}</span></div>`).join("");
+ $("expTotalRow").style.display="flex";
+ $("expTotal").textContent="− "+fmt(expenses.reduce((s,e)=>s+e[1],0));
+};
+$("csvBtn").onclick=()=>{
+ const rows=[[L.days[6],L.sales_col],...C.week.map((v,i)=>[L.days[i],v.toFixed(2)])];
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"}));
+ a.download="salonpos-report.csv";a.click();
+ URL.revokeObjectURL(a.href);
+};
+renderBill();renderDash();renderClosing();
+const params=new URLSearchParams(location.search);
+show(params.get("tab")||"dashboard");
+if(params.get("bill")==="1"||params.get("receipt")==="1"){
+ cart.set(1,1);cart.set(4,1);
+ discount=10;
+ document.querySelectorAll("[data-disc]").forEach(x=>x.classList.toggle("on",x.dataset.disc==="10"));
+ renderBill();
+ if(params.get("receipt")==="1")checkout();
+}
+</script></body></html>
