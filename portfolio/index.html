@@ -1,31 +1,42 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SalonPOS by Riyadreacts — Salon sales software</title>
-<meta name="description" content="Your salon's sales, packages and staff commission — in one simple screen. See it for Malaysia, Brunei, Saudi Arabia, UAE and Kuwait — your currency, your payment methods.">
+<meta name="description" content="Your salon's sales, packages and staff commission — in one simple screen. See it for Malaysia, Brunei, Saudi Arabia, UAE, Kuwait, the UK, Germany, France, Spain and Italy — your currency, your payment methods.">
 <style>
 :root{--ink:#10231f;--cream:#f7f2e7;--card:#fffdf8;--line:#e2d8c4;--cta:#b97e2c;--muted:#5f6f68;--deep:#0e2e2a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--cream);color:var(--ink);padding-bottom:92px}
 h1,h2{font-family:Georgia,'Times New Roman',serif}
-header{position:sticky;top:0;z-index:30;background:rgba(247,242,231,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+h1,h2,h3,p,summary{overflow-wrap:break-word}
+header{position:sticky;top:0;z-index:30;background:rgba(247,242,231,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hwrap{max-width:1160px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:12px}
-.mark{width:40px;height:40px;border-radius:11px;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:900}
+.mark{width:40px;height:40px;border-radius:11px;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
 .hwrap b{letter-spacing:.04em}.hwrap small{display:block;color:var(--muted);letter-spacing:.14em;font-size:10px}
-.hwrap a{margin-left:auto}
+.hwrap a{margin-inline-start:auto}
+.langbar{border-top:1px solid var(--line);background:rgba(255,253,248,.6)}
+.langwrap{max-width:1160px;margin:auto;padding:8px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.langwrap::-webkit-scrollbar{display:none}
+.langbtn{flex:0 0 auto;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;line-height:1.2}
+.langbtn:hover{border-color:var(--cta)}
+.langbtn[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.langbtn:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
 .btn{display:inline-block;background:var(--cta);color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:850;font-size:15px;text-decoration:none;min-height:50px;text-align:center;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.light{background:#fff;color:var(--deep)}
 .hero{background:radial-gradient(900px 480px at 85% -10%,#1d5a52,transparent),linear-gradient(130deg,var(--deep),#16403a);color:#fff}
+html[dir="rtl"] .hero{background:radial-gradient(900px 480px at 15% -10%,#1d5a52,transparent),linear-gradient(230deg,var(--deep),#16403a)}
 .hgrid{max-width:1160px;margin:auto;padding:48px 18px 54px;display:grid;gap:34px}
 .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;opacity:.8;font-weight:800}
 .hero h1{font-size:clamp(34px,7vw,64px);line-height:1.05;margin:14px 0}
 .hero p.lead{font-size:17px;line-height:1.6;opacity:.92;max-width:560px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .phone{width:min(300px,78vw);margin:auto;border-radius:34px;border:8px solid rgba(255,255,255,.18);overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4);transform:rotate(2deg)}
+html[dir="rtl"] .phone{transform:rotate(-2deg)}
 .phone img{width:100%;display:block}
 main{max-width:1160px;margin:auto;padding:0 18px}
 section{padding:46px 0 6px}
+section[id]{scroll-margin-top:150px}
 section h2{font-size:clamp(27px,5vw,42px);line-height:1.12;margin-bottom:10px}
 .sub{color:var(--muted);line-height:1.6;max-width:640px;margin-bottom:22px}
 .grid{display:grid;gap:14px}
@@ -37,7 +48,7 @@ section h2{font-size:clamp(27px,5vw,42px);line-height:1.12;margin-bottom:10px}
 .country img{width:100%;height:360px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
 .country .in{padding:20px}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 15px}
-.chip{background:#eee5d2;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800}
+.chip{background:#eee5d2;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;line-height:1.4}
 .country .btn{width:100%}
 video{width:min(340px,86vw);border-radius:28px;border:1px solid var(--line);display:block;margin:auto;background:#000}
 details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:11px}
@@ -46,13 +57,16 @@ details p{color:var(--muted);line-height:1.6;margin-top:10px;font-size:14.5px}
 .built{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;flex-wrap:wrap}
 .built img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid var(--cta)}
 .final{background:linear-gradient(130deg,var(--deep),#1d5a52);color:#fff;border-radius:28px;padding:38px 24px;text-align:center;margin:46px 0}
+html[dir="rtl"] .final{background:linear-gradient(230deg,var(--deep),#1d5a52)}
 .final h2{color:#fff}.final p{opacity:.92;line-height:1.6;max-width:520px;margin:0 auto}
 footer{color:var(--muted);font-size:13px;line-height:1.7;padding:0 18px 34px;max-width:1160px;margin:auto}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;max-width:700px;margin:auto;background:rgba(255,253,248,.88);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:11px;display:flex;gap:10px;box-shadow:0 18px 44px rgba(0,0,0,.18)}
 .bar .btn{flex:1;padding:13px 8px}
 @media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(2,1fr)}.countries{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1020px){.hgrid{grid-template-columns:1.25fr .75fr;align-items:center;padding:72px 18px}.grid.c4{grid-template-columns:repeat(4,1fr)}.countries{grid-template-columns:repeat(3,1fr)}}
-
+html[lang="ar"] body{font-family:'Segoe UI',Tahoma,system-ui,sans-serif}
+html[lang="ar"] h1,html[lang="ar"] h2{font-family:'Segoe UI',Tahoma,system-ui,sans-serif;font-weight:800;line-height:1.35}
+html[lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:14px}
 html,body{overflow-x:hidden;max-width:100%}
 img,video{max-width:100%}
 @media(max-width:759px){
@@ -60,13 +74,17 @@ img,video{max-width:100%}
  .hwrap{padding:10px 14px;gap:10px}
  .mark{width:36px;height:36px}
  .hwrap a{padding:10px 14px!important;font-size:14px}
+ .langwrap{padding:8px 12px}
  .hgrid{padding:30px 16px 36px;gap:26px}
  .eyebrow{font-size:11px}
+ html[lang="ar"] .eyebrow{font-size:13px}
  .hero h1{font-size:30px;line-height:1.12;margin:10px 0}
+ html[lang="ar"] .hero h1{line-height:1.4}
  .hero p.lead{font-size:15.5px;line-height:1.55}
  .ctas{margin-top:20px;gap:10px}
  .ctas .btn{flex:1 1 140px;padding:13px 10px;font-size:14.5px;display:flex;align-items:center;justify-content:center;line-height:1.25}
  .phone{width:min(240px,70vw);transform:none;border-width:6px;border-radius:28px}
+ html[dir="rtl"] .phone{transform:none}
  main{padding:0 14px}
  section{padding:34px 0 4px}
  section h2{font-size:27px}
@@ -88,95 +106,585 @@ img,video{max-width:100%}
 </style></head><body>
 <header><div class="hwrap"><div class="mark">R</div>
 <div><b>RIYADREACTS</b><small>SALONPOS</small></div>
-<a class="btn ghost" href="#countries" style="padding:11px 17px;min-height:44px">See your country</a></div></header>
+<a class="btn ghost" href="#countries" style="padding:11px 17px;min-height:44px" data-i18n="headerCta">See your country</a></div>
+<nav class="langbar"><div class="langwrap" id="langSwitch" role="group" aria-label="Language">
+<button type="button" class="langbtn" data-lang="en" lang="en" aria-pressed="true">English</button>
+<button type="button" class="langbtn" data-lang="ms" lang="ms" aria-pressed="false">Bahasa Melayu</button>
+<button type="button" class="langbtn" data-lang="ar" lang="ar" aria-pressed="false">العربية</button>
+<button type="button" class="langbtn" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+<button type="button" class="langbtn" data-lang="fr" lang="fr" aria-pressed="false">Français</button>
+<button type="button" class="langbtn" data-lang="es" lang="es" aria-pressed="false">Español</button>
+<button type="button" class="langbtn" data-lang="it" lang="it" aria-pressed="false">Italiano</button>
+</div></nav></header>
 
 <div class="hero"><div class="hgrid">
-<div><p class="eyebrow">Salon sales software · Five countries</p>
-<h1>Your salon's sales, packages and staff commission — in one simple screen.</h1>
-<p class="lead">Tap a service, the bill builds itself, and the day closes with cash and card already split.</p>
-<div class="ctas"><a class="btn" href="#countries">See it in your country</a>
-<a class="btn light" href="https://wa.me/8801964794131?text=Assalamualaikum%2C%20I%20want%20SalonPOS%20for%20my%20salon." target="_blank" rel="noopener">Message on WhatsApp</a></div></div>
-<div class="phone"><img src="assets/malaysia.png" alt="SalonPOS dashboard on a phone for a Kuala Lumpur salon"></div>
+<div><p class="eyebrow" data-i18n="eyebrow">Salon sales software · Ten countries</p>
+<h1 data-i18n="h1">Your salon's sales, packages and staff commission — in one simple screen.</h1>
+<p class="lead" data-i18n="lead">Tap a service, the bill builds itself, and the day closes with cash and card already split.</p>
+<div class="ctas"><a class="btn" href="#countries" data-i18n="heroCta1">See it in your country</a>
+<a class="btn light" data-wa href="https://wa.me/8801964794131?text=Hello%2C%20I%20want%20SalonPOS%20for%20my%20salon." target="_blank" rel="noopener" data-i18n="heroCta2">Message on WhatsApp</a></div></div>
+<div class="phone"><img src="assets/malaysia.png" data-i18n-alt="heroAlt" alt="SalonPOS dashboard on a phone for a Kuala Lumpur salon"></div>
 </div></div>
 
 <main>
-<section><h2>Sound familiar?</h2><p class="sub">Three problems almost every salon owner knows.</p>
+<section><h2 data-i18n="painH2">Sound familiar?</h2><p class="sub" data-i18n="painSub">Three problems almost every salon owner knows.</p>
 <div class="grid c3">
-<div class="card"><div class="num">1</div><h3>The notebook never matches</h3><p>Sales written in a book, totals added by hand — and at month end nobody can say which service actually made the money.</p></div>
-<div class="card"><div class="num">2</div><h3>Package sessions get forgotten</h3><p>A customer paid for six facials. How many are left? How much is still due? If the answer lives in memory, it will be wrong one day.</p></div>
-<div class="card"><div class="num">3</div><h3>Cash doesn't match at closing</h3><p>Cash, card and transfers mixed together all day — then the drawer is short and nobody knows why.</p></div>
+<div class="card"><div class="num">1</div><h3 data-i18n="pain1h">The notebook never matches</h3><p data-i18n="pain1p">Sales written in a book, totals added by hand — and at month end nobody can say which service actually made the money.</p></div>
+<div class="card"><div class="num">2</div><h3 data-i18n="pain2h">Package sessions get forgotten</h3><p data-i18n="pain2p">A customer paid for six facials. How many are left? How much is still due? If the answer lives in memory, it will be wrong one day.</p></div>
+<div class="card"><div class="num">3</div><h3 data-i18n="pain3h">Cash doesn't match at closing</h3><p data-i18n="pain3p">Cash, card and transfers mixed together all day — then the drawer is short and nobody knows why.</p></div>
 </div></section>
 
-<section id="countries"><h2>Try it in your country</h2>
-<p class="sub">Five countries — each with its own design, that country's currency and payment methods. Your salon's version is styled for your brand, not copied from a template. Salon names and prices shown illustrate a salon day — tap around freely.</p>
+<section id="countries"><h2 data-i18n="countriesH2">Try it in your country</h2>
+<p class="sub" data-i18n="countriesSub">Ten countries — each with its own design, that country's currency and payment methods. Your salon's version is styled for your brand, not copied from a template. Salon names and prices shown illustrate a salon day — tap around freely.</p>
 <div class="countries" id="countryCards"></div></section>
 
-<section><h2>How it works</h2><p class="sub">No training manual. If you can tap, you can bill.</p>
+<section><h2 data-i18n="howH2">How it works</h2><p class="sub" data-i18n="howSub">No training manual. If you can tap, you can bill.</p>
 <div class="grid c3">
-<div class="card"><div class="num">1</div><h3>Tap the service</h3><p>Haircut, colour, bridal package — one tap adds it to the bill. Quantity and discount are one tap too.</p></div>
-<div class="card"><div class="num">2</div><h3>The bill builds itself</h3><p>Total updates live in your currency. Choose cash, card or your local payment method and check out.</p></div>
-<div class="card"><div class="num">3</div><h3>Receipt + closing, done</h3><p>The customer gets a clean receipt, and the day's cash/card split is already waiting when you close.</p></div>
+<div class="card"><div class="num">1</div><h3 data-i18n="how1h">Tap the service</h3><p data-i18n="how1p">Haircut, colour, bridal package — one tap adds it to the bill. Quantity and discount are one tap too.</p></div>
+<div class="card"><div class="num">2</div><h3 data-i18n="how2h">The bill builds itself</h3><p data-i18n="how2p">Total updates live in your currency. Choose cash, card or your local payment method and check out.</p></div>
+<div class="card"><div class="num">3</div><h3 data-i18n="how3h">Receipt + closing, done</h3><p data-i18n="how3p">The customer gets a clean receipt, and the day's cash/card split is already waiting when you close.</p></div>
 </div></section>
 
-<section><h2>What's inside</h2><p class="sub">Built around how a salon day actually runs.</p>
+<section><h2 data-i18n="featH2">What's inside</h2><p class="sub" data-i18n="featSub">Built around how a salon day actually runs.</p>
 <div class="grid c4">
-<div class="card"><h3>POS bill</h3><p>Services, quantity, discount, payment method, receipt.</p></div>
-<div class="card"><h3>Packages &amp; due</h3><p>Sessions left and balances due, per customer.</p></div>
-<div class="card"><h3>Staff commission</h3><p>Commission builds from every bill automatically.</p></div>
-<div class="card"><h3>Appointments</h3><p>Customer picks a slot; you confirm by WhatsApp or phone.</p></div>
-<div class="card"><h3>Daily closing</h3><p>Cash, card and transfers split before you count.</p></div>
-<div class="card"><h3>Reports</h3><p>Day, week and month sales at a glance.</p></div>
-<div class="card"><h3>Data export</h3><p>Download your data — it stays yours.</p></div>
-<div class="card"><h3>Owner / staff login</h3><p>Staff see their work; the owner sees everything.</p></div>
+<div class="card"><h3 data-i18n="f1h">POS bill</h3><p data-i18n="f1p">Services, quantity, discount, payment method, receipt.</p></div>
+<div class="card"><h3 data-i18n="f2h">Packages &amp; due</h3><p data-i18n="f2p">Sessions left and balances due, per customer.</p></div>
+<div class="card"><h3 data-i18n="f3h">Staff commission</h3><p data-i18n="f3p">Commission builds from every bill automatically.</p></div>
+<div class="card"><h3 data-i18n="f4h">Appointments</h3><p data-i18n="f4p">Customer picks a slot; you confirm by WhatsApp or phone.</p></div>
+<div class="card"><h3 data-i18n="f5h">Daily closing</h3><p data-i18n="f5p">Cash, card and transfers split before you count.</p></div>
+<div class="card"><h3 data-i18n="f6h">Reports</h3><p data-i18n="f6p">Day, week and month sales at a glance.</p></div>
+<div class="card"><h3 data-i18n="f7h">Data export</h3><p data-i18n="f7p">Download your data — it stays yours.</p></div>
+<div class="card"><h3 data-i18n="f8h">Owner / staff login</h3><p data-i18n="f8p">Staff see their work; the owner sees everything.</p></div>
 </div></section>
 
-<section><h2>See a bill happen</h2><p class="sub">The Malaysia version in action — service tap to receipt, under 30 seconds.</p>
-<video controls playsinline preload="metadata" poster="assets/malaysia.png" ><source src="assets/salonpos-flow.mp4" type="video/mp4"><source src="assets/salonpos-flow.webm" type="video/webm"></video></section>
+<section><h2 data-i18n="videoH2">See a bill happen</h2><p class="sub" data-i18n="videoSub">The Malaysia version in action — service tap to receipt, under 30 seconds.</p>
+<video controls playsinline preload="metadata" poster="assets/malaysia.png" data-i18n-aria="videoAria" aria-label="SalonPOS Malaysia version: from tapping a service to the receipt"><source src="assets/salonpos-flow.mp4" type="video/mp4"><source src="assets/salonpos-flow.webm" type="video/webm"></video></section>
 
-<section><h2>Questions salon owners ask</h2><p class="sub"></p>
-<details><summary>Will it use my country's currency and payment methods?</summary>
-<p>Yes — that's why there are five country versions. Malaysia runs in RM with DuitNow, Saudi Arabia in SAR with mada and Apple Pay, Kuwait in KWD with KNET, and so on. Your salon gets your currency, your services and your prices.</p></details>
-<details><summary>Who keeps my salon's data?</summary>
-<p>You do. Customer, package and sales records belong to your salon, and you can export them. Owner and staff logins are separate, so staff only see what they need.</p></details>
-<details><summary>Can my staff use it without seeing everything?</summary>
-<p>Yes. Staff work with bills and appointments; reports, commission totals and closing stay with the owner login.</p></details>
-<details><summary>Does it connect to my website and take payments automatically?</summary>
-<p>It can sit alongside your website, and appointments work simply: the customer picks a slot and your salon confirms by WhatsApp or phone. Card and wallet payments are recorded in SalonPOS; taking the payment stays with your own terminal or account — no surprises, no extra gateway.</p></details>
-<details><summary>What does it cost?</summary>
-<p>Message me your country and salon name and I'll send the details for your salon — setup is done for you, with your services and prices loaded.</p></details>
+<section><h2 data-i18n="faqH2">Questions salon owners ask</h2>
+<details><summary data-i18n="q1">Will it use my country's currency and payment methods?</summary>
+<p data-i18n="a1">Yes — that's why there are ten country versions. Malaysia runs in RM with DuitNow, Saudi Arabia in SAR with mada and Apple Pay, Kuwait in KWD with KNET, the UK in £ with VAT on the receipt, Germany, France, Spain and Italy in € with MwSt./TVA/IVA included in every price, and so on. Your salon gets your currency, your services and your prices.</p></details>
+<details><summary data-i18n="q2">Who keeps my salon's data?</summary>
+<p data-i18n="a2">You do. Customer, package and sales records belong to your salon, and you can export them. Owner and staff logins are separate, so staff only see what they need.</p></details>
+<details><summary data-i18n="q3">Can my staff use it without seeing everything?</summary>
+<p data-i18n="a3">Yes. Staff work with bills and appointments; reports, commission totals and closing stay with the owner login.</p></details>
+<details><summary data-i18n="q4">Does it connect to my website and take payments automatically?</summary>
+<p data-i18n="a4">It can sit alongside your website, and appointments work simply: the customer picks a slot and your salon confirms by WhatsApp or phone. Card and wallet payments are recorded in SalonPOS; taking the payment stays with your own terminal or account — no surprises, no extra gateway.</p></details>
+<details><summary data-i18n="q5">What does it cost?</summary>
+<p data-i18n="a5">Message me your country and salon name and I'll send the details for your salon — setup is done for you, with your services and prices loaded.</p></details>
 </section>
 
 <section><div class="built">
-<img src="assets/riyad.webp" alt="Riyad Hossain, founder of Riyadreacts">
-<div style="flex:1;min-width:220px"><h3 style="font-size:20px;margin-bottom:6px">Built by Riyad — Riyadreacts</h3>
-<p style="color:var(--muted);line-height:1.6">I build websites and simple software for salons and spas. SalonPOS is set up for your salon personally — your services, your prices, your currency.</p></div>
+<img src="assets/riyad.webp" data-i18n-alt="builtAlt" alt="Riyad Hossain, founder of Riyadreacts">
+<div style="flex:1;min-width:220px"><h3 style="font-size:20px;margin-bottom:6px" data-i18n="builtH">Built by Riyad — Riyadreacts</h3>
+<p style="color:var(--muted);line-height:1.6" data-i18n="builtP">I build websites and simple software for salons and spas. SalonPOS is set up for your salon personally — your services, your prices, your currency.</p></div>
 </div></section>
 
-<div class="final"><h2>Want this for your salon?</h2>
-<p>Message me your country and salon name. I'll reply with the next step for your salon.</p>
+<div class="final"><h2 data-i18n="finalH2">Want this for your salon?</h2>
+<p data-i18n="finalP">Message me your country and salon name. I'll reply with the next step for your salon.</p>
 <div class="ctas" style="justify-content:center">
-<a class="btn" href="https://wa.me/8801964794131?text=Assalamualaikum%2C%20I%20want%20SalonPOS%20for%20my%20salon.%20My%20country%20and%20salon%20name%20are%3A" target="_blank" rel="noopener">WhatsApp me</a>
+<a class="btn" data-wa="full" href="https://wa.me/8801964794131?text=Hello%2C%20I%20want%20SalonPOS%20for%20my%20salon.%20My%20country%20and%20salon%20name%20are%3A" target="_blank" rel="noopener" data-i18n="finalWa">WhatsApp me</a>
 <a class="btn light" href="https://www.instagram.com/riyadreact/" target="_blank" rel="noopener">Instagram @riyadreact</a>
-<a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="mailto:hriyad007@gmail.com">Email</a>
+<a class="btn ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="mailto:hriyad007@gmail.com" data-i18n="emailBtn">Email</a>
 </div></div>
 </main>
-<footer>© Riyadreacts · SalonPOS by Riyadreacts. Salon names and prices shown illustrate a salon day in each country. RIYADREACTS</footer>
+<footer data-i18n="footer">© Riyadreacts · SalonPOS by Riyadreacts. Salon names and prices shown illustrate a salon day in each country. RIYADREACTS</footer>
 
-<div class="bar"><a class="btn ghost" href="#countries">See your country</a>
-<a class="btn" href="https://wa.me/8801964794131?text=Assalamualaikum%2C%20I%20want%20SalonPOS%20for%20my%20salon." target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="bar"><a class="btn ghost" href="#countries" data-i18n="headerCta">See your country</a>
+<a class="btn" data-wa href="https://wa.me/8801964794131?text=Hello%2C%20I%20want%20SalonPOS%20for%20my%20salon." target="_blank" rel="noopener">WhatsApp</a></div>
 
 <script>
-const COUNTRIES=[
-["Malaysia","RM","Kuala Lumpur","Cash · Card · DuitNow · Bank transfer","../malaysia/index.html","assets/malaysia.png","Botanical spa editorial · sage & gold"],
-["Brunei","BND","Bandar Seri Begawan","Cash · Card · Bank transfer","../brunei/index.html","assets/brunei.png","Soft glass studio · plum & blush"],
-["Saudi Arabia","SAR","Riyadh","Cash · Card (mada) · Apple Pay · Bank transfer","../saudi-arabia/index.html","assets/saudi-arabia.png","Luxury dark · charcoal & bronze"],
-["UAE","AED","Dubai","Cash · Card · Apple Pay · Bank transfer","../uae/index.html","assets/uae.png","Fintech sleek · navy & champagne"],
-["Kuwait","KWD","Kuwait City","Cash · Card (KNET) · Bank transfer","../kuwait/index.html","assets/kuwait.png","Classic ledger · burgundy & pearl"]];
-document.getElementById("countryCards").innerHTML=COUNTRIES.map(d=>`
-<article class="country"><img src="${d[5]}" alt="SalonPOS ${d[0]} dashboard screenshot">
-<div class="in"><h3 style="font-size:21px">${d[0]}</h3>
-<p style="color:var(--muted);font-size:14px;margin-top:4px">${d[2]}<br><b style="color:var(--ink)">${d[6]}</b></p>
-<div class="chips"><span class="chip">${d[1]}</span><span class="chip">${d[3]}</span></div>
-<a class="btn" href="${d[4]}">Open ${d[0]}</a></div></article>`).join("");
+const LANGS=["en","ms","ar","de","fr","es","it"];
+const COUNTRY_BASE=[
+{cur:"RM",href:"../malaysia/index.html",img:"assets/malaysia.png"},
+{cur:"BND",href:"../brunei/index.html",img:"assets/brunei.png"},
+{cur:"SAR",href:"../saudi-arabia/index.html",img:"assets/saudi-arabia.png"},
+{cur:"AED",href:"../uae/index.html",img:"assets/uae.png"},
+{cur:"KWD",href:"../kuwait/index.html",img:"assets/kuwait.png"},
+{cur:"£ GBP",href:"../uk/index.html",img:"assets/uk.png"},
+{cur:"€ EUR",href:"../germany/index.html",img:"assets/germany.png"},
+{cur:"€ EUR",href:"../france/index.html",img:"assets/france.png"},
+{cur:"€ EUR",href:"../spain/index.html",img:"assets/spain.png"},
+{cur:"€ EUR",href:"../italy/index.html",img:"assets/italy.png"}];
+const I18N={
+en:{dir:"ltr",langLabel:"Language",
+title:"SalonPOS by Riyadreacts — Salon sales software",
+meta:"Your salon's sales, packages and staff commission — in one simple screen. See it for Malaysia, Brunei, Saudi Arabia, UAE, Kuwait, the UK, Germany, France, Spain and Italy — your currency, your payment methods.",
+headerCta:"See your country",eyebrow:"Salon sales software · Ten countries",
+h1:"Your salon's sales, packages and staff commission — in one simple screen.",
+lead:"Tap a service, the bill builds itself, and the day closes with cash and card already split.",
+heroCta1:"See it in your country",heroCta2:"Message on WhatsApp",
+heroAlt:"SalonPOS dashboard on a phone for a Kuala Lumpur salon",
+painH2:"Sound familiar?",painSub:"Three problems almost every salon owner knows.",
+pain1h:"The notebook never matches",pain1p:"Sales written in a book, totals added by hand — and at month end nobody can say which service actually made the money.",
+pain2h:"Package sessions get forgotten",pain2p:"A customer paid for six facials. How many are left? How much is still due? If the answer lives in memory, it will be wrong one day.",
+pain3h:"Cash doesn't match at closing",pain3p:"Cash, card and transfers mixed together all day — then the drawer is short and nobody knows why.",
+countriesH2:"Try it in your country",
+countriesSub:"Ten countries — each with its own design, that country's currency and payment methods. Your salon's version is styled for your brand, not copied from a template. Salon names and prices shown illustrate a salon day — tap around freely.",
+openBtn:"Open {c}",cardAlt:"SalonPOS {c} dashboard screenshot",
+howH2:"How it works",howSub:"No training manual. If you can tap, you can bill.",
+how1h:"Tap the service",how1p:"Haircut, colour, bridal package — one tap adds it to the bill. Quantity and discount are one tap too.",
+how2h:"The bill builds itself",how2p:"Total updates live in your currency. Choose cash, card or your local payment method and check out.",
+how3h:"Receipt + closing, done",how3p:"The customer gets a clean receipt, and the day's cash/card split is already waiting when you close.",
+featH2:"What's inside",featSub:"Built around how a salon day actually runs.",
+f1h:"POS bill",f1p:"Services, quantity, discount, payment method, receipt.",
+f2h:"Packages & due",f2p:"Sessions left and balances due, per customer.",
+f3h:"Staff commission",f3p:"Commission builds from every bill automatically.",
+f4h:"Appointments",f4p:"Customer picks a slot; you confirm by WhatsApp or phone.",
+f5h:"Daily closing",f5p:"Cash, card and transfers split before you count.",
+f6h:"Reports",f6p:"Day, week and month sales at a glance.",
+f7h:"Data export",f7p:"Download your data — it stays yours.",
+f8h:"Owner / staff login",f8p:"Staff see their work; the owner sees everything.",
+videoH2:"See a bill happen",videoSub:"The Malaysia version in action — service tap to receipt, under 30 seconds.",
+videoAria:"SalonPOS Malaysia version: from tapping a service to the receipt",
+faqH2:"Questions salon owners ask",
+q1:"Will it use my country's currency and payment methods?",
+a1:"Yes — that's why there are ten country versions. Malaysia runs in RM with DuitNow, Saudi Arabia in SAR with mada and Apple Pay, Kuwait in KWD with KNET, the UK in £ with VAT on the receipt, Germany, France, Spain and Italy in € with MwSt./TVA/IVA included in every price, and so on. Your salon gets your currency, your services and your prices.",
+q2:"Who keeps my salon's data?",
+a2:"You do. Customer, package and sales records belong to your salon, and you can export them. Owner and staff logins are separate, so staff only see what they need.",
+q3:"Can my staff use it without seeing everything?",
+a3:"Yes. Staff work with bills and appointments; reports, commission totals and closing stay with the owner login.",
+q4:"Does it connect to my website and take payments automatically?",
+a4:"It can sit alongside your website, and appointments work simply: the customer picks a slot and your salon confirms by WhatsApp or phone. Card and wallet payments are recorded in SalonPOS; taking the payment stays with your own terminal or account — no surprises, no extra gateway.",
+q5:"What does it cost?",
+a5:"Message me your country and salon name and I'll send the details for your salon — setup is done for you, with your services and prices loaded.",
+builtAlt:"Riyad Hossain, founder of Riyadreacts",builtH:"Built by Riyad — Riyadreacts",
+builtP:"I build websites and simple software for salons and spas. SalonPOS is set up for your salon personally — your services, your prices, your currency.",
+finalH2:"Want this for your salon?",finalP:"Message me your country and salon name. I'll reply with the next step for your salon.",
+finalWa:"WhatsApp me",emailBtn:"Email",
+footer:"© Riyadreacts · SalonPOS by Riyadreacts. Salon names and prices shown illustrate a salon day in each country. RIYADREACTS",
+waText:"Hello, I want SalonPOS for my salon.",waFull:"Hello, I want SalonPOS for my salon. My country and salon name are:",
+countries:[
+["Malaysia","Kuala Lumpur","Cash · Card · DuitNow · Bank transfer","Botanical spa editorial · sage & gold"],
+["Brunei","Bandar Seri Begawan","Cash · Card · Bank transfer","Soft glass studio · plum & blush"],
+["Saudi Arabia","Riyadh","Cash · Card (mada) · Apple Pay · Bank transfer","Luxury dark · charcoal & bronze"],
+["UAE","Dubai","Cash · Card · Apple Pay · Bank transfer","Fintech sleek · navy & champagne"],
+["Kuwait","Kuwait City","Cash · Card (KNET) · Bank transfer","Classic ledger · burgundy & pearl"],
+["United Kingdom","London","Card · Apple Pay · Google Pay · Cash","Clean clinical minimal · teal & white · VAT incl."],
+["Germany","Berlin","Card · Apple Pay · Google Pay · Cash","Bauhaus grid · red, yellow & black · MwSt. incl."],
+["France","Paris","Card · Apple Pay · Google Pay · Cash","Parisian atelier · cobalt & ivory · TVA incl."],
+["Spain","Madrid","Card · Apple Pay · Google Pay · Cash","Warm Mediterranean · terracotta & sand · IVA incl."],
+["Italy","Milan","Card · Apple Pay · Google Pay · Cash","Elegant serif · espresso & gold · IVA incl."]]},
+ms:{dir:"ltr",langLabel:"Bahasa",
+title:"SalonPOS oleh Riyadreacts — Perisian jualan salon",
+meta:"Jualan salon, pakej dan komisyen staf anda — dalam satu skrin yang mudah. Lihat versi Malaysia, Brunei, Arab Saudi, Emiriah Arab Bersatu, Kuwait, United Kingdom, Jerman, Perancis, Sepanyol dan Itali — mata wang anda, kaedah bayaran anda.",
+headerCta:"Lihat negara anda",eyebrow:"Perisian jualan salon · Sepuluh negara",
+h1:"Jualan salon, pakej dan komisyen staf anda — dalam satu skrin yang mudah.",
+lead:"Ketik satu servis, bil terbina sendiri, dan hari ditutup dengan tunai dan kad yang sudah terasing.",
+heroCta1:"Lihat versi negara anda",heroCta2:"Mesej di WhatsApp",
+heroAlt:"Papan pemuka SalonPOS di telefon untuk salon di Kuala Lumpur",
+painH2:"Kedengaran biasa?",painSub:"Tiga masalah yang hampir semua pemilik salon kenal.",
+pain1h:"Buku catatan tak pernah sepadan",pain1p:"Jualan ditulis dalam buku, jumlah dikira dengan tangan — dan hujung bulan tiada siapa boleh kata servis mana sebenarnya buat duit.",
+pain2h:"Sesi pakej mudah terlupa",pain2p:"Pelanggan bayar untuk enam rawatan muka. Berapa sesi lagi tinggal? Berapa baki belum bayar? Kalau jawapannya hanya dalam ingatan, satu hari nanti pasti tersilap.",
+pain3h:"Tunai tak sepadan masa tutup kedai",pain3p:"Tunai, kad dan pindahan bercampur sepanjang hari — kemudian laci kurang dan tiada siapa tahu sebabnya.",
+countriesH2:"Cuba versi negara anda",
+countriesSub:"Sepuluh negara — setiap satu dengan reka bentuk tersendiri, mata wang dan kaedah bayaran negara itu. Versi salon anda digayakan mengikut jenama anda, bukan disalin daripada templat. Nama salon dan harga yang ditunjukkan menggambarkan satu hari di salon — ketik dan cuba sendiri.",
+openBtn:"Buka {c}",cardAlt:"Tangkapan skrin papan pemuka SalonPOS {c}",
+howH2:"Cara ia berfungsi",howSub:"Tiada manual latihan. Kalau anda boleh ketik, anda boleh buat bil.",
+how1h:"Ketik servis",how1p:"Gunting rambut, warna, pakej pengantin — satu ketikan terus masuk bil. Kuantiti dan diskaun juga satu ketikan.",
+how2h:"Bil terbina sendiri",how2p:"Jumlah dikemas kini serta-merta dalam mata wang anda. Pilih tunai, kad atau kaedah bayaran tempatan anda dan selesaikan.",
+how3h:"Resit + penutupan, siap",how3p:"Pelanggan dapat resit yang kemas, dan pecahan tunai/kad hari itu sudah siap menunggu masa anda tutup kedai.",
+featH2:"Apa yang ada di dalam",featSub:"Dibina mengikut cara sebenar satu hari di salon berjalan.",
+f1h:"Bil POS",f1p:"Servis, kuantiti, diskaun, kaedah bayaran, resit.",
+f2h:"Pakej & baki",f2p:"Sesi yang tinggal dan baki belum bayar, untuk setiap pelanggan.",
+f3h:"Komisyen staf",f3p:"Komisyen terkumpul daripada setiap bil secara automatik.",
+f4h:"Temu janji",f4p:"Pelanggan pilih slot; anda sahkan melalui WhatsApp atau telefon.",
+f5h:"Penutupan harian",f5p:"Tunai, kad dan pindahan sudah terasing sebelum anda kira.",
+f6h:"Laporan",f6p:"Jualan hari, minggu dan bulan dalam sekali pandang.",
+f7h:"Eksport data",f7p:"Muat turun data anda — ia kekal milik anda.",
+f8h:"Log masuk pemilik / staf",f8p:"Staf lihat kerja mereka; pemilik lihat semuanya.",
+videoH2:"Lihat bil dibuat",videoSub:"Versi Malaysia beraksi — dari ketik servis sampai resit, bawah 30 saat.",
+videoAria:"Versi SalonPOS Malaysia: dari ketik servis sampai resit",
+faqH2:"Soalan pemilik salon",
+q1:"Adakah ia guna mata wang dan kaedah bayaran negara saya?",
+a1:"Ya — sebab itu ada sepuluh versi negara. Malaysia dalam RM dengan DuitNow, Arab Saudi dalam SAR dengan mada dan Apple Pay, Kuwait dalam KWD dengan KNET, United Kingdom dalam £ dengan VAT pada resit, Jerman, Perancis, Sepanyol dan Itali dalam € dengan MwSt./TVA/IVA termasuk dalam setiap harga, dan seterusnya. Salon anda dapat mata wang, servis dan harga anda sendiri.",
+q2:"Siapa simpan data salon saya?",
+a2:"Anda. Rekod pelanggan, pakej dan jualan milik salon anda, dan anda boleh eksport. Log masuk pemilik dan staf berasingan, jadi staf hanya lihat apa yang mereka perlu.",
+q3:"Boleh staf saya guna tanpa lihat semuanya?",
+a3:"Boleh. Staf urus bil dan temu janji; laporan, jumlah komisyen dan penutupan kekal dengan log masuk pemilik.",
+q4:"Adakah ia sambung ke laman web saya dan ambil bayaran automatik?",
+a4:"Ia boleh berjalan seiring laman web anda, dan temu janji mudah: pelanggan pilih slot dan salon anda sahkan melalui WhatsApp atau telefon. Bayaran kad dan e-dompet direkod dalam SalonPOS; pengambilan bayaran kekal dengan terminal atau akaun anda sendiri — tiada kejutan, tiada gateway tambahan.",
+q5:"Berapa harganya?",
+a5:"Mesej saya negara dan nama salon anda dan saya akan hantar butiran untuk salon anda — setup dibuat untuk anda, dengan servis dan harga anda siap dimuatkan.",
+builtAlt:"Riyad Hossain, pengasas Riyadreacts",builtH:"Dibina oleh Riyad — Riyadreacts",
+builtP:"Saya bina laman web dan perisian mudah untuk salon dan spa. SalonPOS disediakan untuk salon anda secara peribadi — servis anda, harga anda, mata wang anda.",
+finalH2:"Mahu ini untuk salon anda?",finalP:"Mesej saya negara dan nama salon anda. Saya akan balas dengan langkah seterusnya untuk salon anda.",
+finalWa:"WhatsApp saya",emailBtn:"E-mel",
+footer:"© Riyadreacts · SalonPOS oleh Riyadreacts. Nama salon dan harga yang ditunjukkan menggambarkan satu hari di salon di setiap negara. RIYADREACTS",
+waText:"Assalamualaikum, saya mahu SalonPOS untuk salon saya.",waFull:"Assalamualaikum, saya mahu SalonPOS untuk salon saya. Negara dan nama salon saya:",
+countries:[
+["Malaysia","Kuala Lumpur","Tunai · Kad · DuitNow · Pindahan bank","Editorial spa botani · sage & emas"],
+["Brunei","Bandar Seri Begawan","Tunai · Kad · Pindahan bank","Studio kaca lembut · plum & merah jambu"],
+["Arab Saudi","Riyadh","Tunai · Kad (mada) · Apple Pay · Pindahan bank","Mewah gelap · arang & gangsa"],
+["Emiriah Arab Bersatu","Dubai","Tunai · Kad · Apple Pay · Pindahan bank","Fintech kemas · navy & champagne"],
+["Kuwait","Bandar Kuwait","Tunai · Kad (KNET) · Pindahan bank","Lejar klasik · burgundy & mutiara"],
+["United Kingdom","London","Kad · Apple Pay · Google Pay · Tunai","Minimal klinikal bersih · teal & putih · termasuk VAT"],
+["Jerman","Berlin","Kad · Apple Pay · Google Pay · Tunai","Grid Bauhaus · merah, kuning & hitam · termasuk MwSt."],
+["Perancis","Paris","Kad · Apple Pay · Google Pay · Tunai","Atelier Paris · cobalt & ivory · termasuk TVA"],
+["Sepanyol","Madrid","Kad · Apple Pay · Google Pay · Tunai","Mediterranean hangat · terracotta & pasir · termasuk IVA"],
+["Itali","Milan","Kad · Apple Pay · Google Pay · Tunai","Serif elegan · espresso & emas · termasuk IVA"]]},
+ar:{dir:"rtl",langLabel:"اللغة",
+title:"SalonPOS من Riyadreacts — برنامج مبيعات الصالونات",
+meta:"مبيعات صالونك وباقاته وعمولات الموظفين — في شاشة واحدة بسيطة. شاهد النسخ الخاصة بماليزيا وبروناي والسعودية والإمارات والكويت والمملكة المتحدة وألمانيا وفرنسا وإسبانيا وإيطاليا — بعملتك ووسائل الدفع عندك.",
+headerCta:"شاهد بلدك",eyebrow:"برنامج مبيعات الصالونات · عشرة بلدان",
+h1:"مبيعات صالونك وباقاته وعمولات الموظفين — في شاشة واحدة بسيطة.",
+lead:"المس الخدمة، فتُبنى الفاتورة بنفسها، ويُغلق اليوم والنقد والبطاقة مفصولان جاهزين.",
+heroCta1:"شاهده في بلدك",heroCta2:"راسلنا على واتساب",
+heroAlt:"لوحة تحكم SalonPOS على هاتف لصالون في كوالالمبور",
+painH2:"يبدو مألوفًا؟",painSub:"ثلاث مشكلات يعرفها كل صاحب صالون تقريبًا.",
+pain1h:"الدفتر لا يتطابق أبدًا",pain1p:"مبيعات مكتوبة في دفتر، ومجاميع تُحسب باليد — وفي نهاية الشهر لا أحد يستطيع أن يقول أي خدمة حققت المال فعلًا.",
+pain2h:"جلسات الباقات تُنسى",pain2p:"عميلة دفعت مقابل ست جلسات عناية بالبشرة. كم جلسة تبقّت؟ وكم المبلغ المتبقي؟ إذا كانت الإجابة في الذاكرة فقط، فستخطئ يومًا ما.",
+pain3h:"النقد لا يتطابق عند الإغلاق",pain3p:"النقد والبطاقة والتحويلات مختلطة طوال اليوم — ثم يظهر نقص في الدرج ولا أحد يعرف السبب.",
+countriesH2:"جرّبه في بلدك",
+countriesSub:"عشرة بلدان — لكل بلد تصميمه الخاص وعملته ووسائل الدفع فيه. نسخة صالونك مصممة لهوية علامتك، لا منسوخة من قالب جاهز. أسماء الصالونات والأسعار المعروضة توضّح يومًا في صالون — المس وجرّب بنفسك.",
+openBtn:"افتح نسخة {c}",cardAlt:"لقطة شاشة لوحة تحكم SalonPOS — {c}",
+howH2:"كيف يعمل",howSub:"لا حاجة لدليل تدريب. إذا كنت تستطيع اللمس، تستطيع إصدار الفواتير.",
+how1h:"المس الخدمة",how1p:"قصّ شعر، صبغة، باقة عروس — لمسة واحدة تضيفها إلى الفاتورة. الكمية والخصم بلمسة واحدة أيضًا.",
+how2h:"الفاتورة تُبنى بنفسها",how2p:"يُحدَّث المجموع مباشرة بعملتك. اختر النقد أو البطاقة أو وسيلة الدفع المحلية عندك وأكمل الدفع.",
+how3h:"إيصال + إغلاق، انتهى",how3p:"تحصل العميلة على إيصال مرتب، وفصل النقد عن البطاقة لليوم جاهز بانتظارك عند الإغلاق.",
+featH2:"ماذا يوجد بالداخل",featSub:"مبني على الطريقة التي يسير بها يوم الصالون فعلًا.",
+f1h:"فاتورة نقطة البيع",f1p:"خدمات، كمية، خصم، وسيلة دفع، إيصال.",
+f2h:"الباقات والمتبقي",f2p:"الجلسات المتبقية والمبالغ المستحقة، لكل عميلة.",
+f3h:"عمولات الموظفين",f3p:"تُحتسب العمولة من كل فاتورة تلقائيًا.",
+f4h:"المواعيد",f4p:"العميلة تختار الموعد؛ وأنت تؤكد عبر واتساب أو الهاتف.",
+f5h:"الإغلاق اليومي",f5p:"النقد والبطاقة والتحويلات مفصولة قبل أن تبدأ العدّ.",
+f6h:"التقارير",f6p:"مبيعات اليوم والأسبوع والشهر في نظرة واحدة.",
+f7h:"تصدير البيانات",f7p:"نزّل بياناتك — تبقى ملكك.",
+f8h:"دخول المالك / الموظفين",f8p:"الموظفون يرون عملهم؛ والمالك يرى كل شيء.",
+videoH2:"شاهد فاتورة تُصنع",videoSub:"النسخة الماليزية أثناء العمل — من لمس الخدمة إلى الإيصال، في أقل من ٣٠ ثانية.",
+videoAria:"نسخة SalonPOS الماليزية: من لمس الخدمة إلى الإيصال",
+faqH2:"أسئلة أصحاب الصالونات",
+q1:"هل سيستخدم عملة بلدي ووسائل الدفع عندي؟",
+a1:"نعم — لهذا توجد عشر نسخ للبلدان. ماليزيا بالرينغيت RM مع DuitNow، والسعودية بالريال SAR مع مدى وApple Pay، والكويت بالدينار KWD مع KNET، والمملكة المتحدة بالجنيه £ مع ضريبة القيمة المضافة VAT في الإيصال، وألمانيا وفرنسا وإسبانيا وإيطاليا باليورو € مع MwSt./TVA/IVA مشمولة في كل سعر، وهكذا. صالونك يحصل على عملتك وخدماتك وأسعارك.",
+q2:"من يحتفظ ببيانات صالوني؟",
+a2:"أنت. سجلات العميلات والباقات والمبيعات ملك لصالونك، ويمكنك تصديرها. دخول المالك والموظفين منفصل، فالموظفون يرون فقط ما يحتاجونه.",
+q3:"هل يستطيع موظفويّ استخدامه دون رؤية كل شيء؟",
+a3:"نعم. الموظفون يعملون على الفواتير والمواعيد؛ أما التقارير ومجاميع العمولات والإغلاق فتبقى مع دخول المالك.",
+q4:"هل يتصل بموقعي ويستقبل المدفوعات تلقائيًا؟",
+a4:"يمكنه العمل إلى جانب موقعك، والمواعيد بسيطة: العميلة تختار الموعد وصالونك يؤكد عبر واتساب أو الهاتف. مدفوعات البطاقة والمحفظة تُسجَّل في SalonPOS؛ أما استقبال الدفع فيبقى عبر جهازك أو حسابك الخاص — بلا مفاجآت وبلا بوابة إضافية.",
+q5:"كم التكلفة؟",
+a5:"راسلني باسم بلدك وصالونك وسأرسل لك التفاصيل الخاصة بصالونك — الإعداد يتم لك، مع تحميل خدماتك وأسعارك جاهزة.",
+builtAlt:"رياض حسين، مؤسس Riyadreacts",builtH:"من بناء رياض — Riyadreacts",
+builtP:"أبني مواقع وبرامج بسيطة للصالونات والمنتجعات الصحية. يُجهَّز SalonPOS لصالونك شخصيًا — خدماتك، أسعارك، عملتك.",
+finalH2:"تريد هذا لصالونك؟",finalP:"راسلني باسم بلدك وصالونك. سأرد عليك بالخطوة التالية لصالونك.",
+finalWa:"راسلني على واتساب",emailBtn:"البريد الإلكتروني",
+footer:"© Riyadreacts · SalonPOS من Riyadreacts. أسماء الصالونات والأسعار المعروضة توضّح يومًا في صالون في كل بلد. RIYADREACTS",
+waText:"السلام عليكم، أريد SalonPOS لصالوني.",waFull:"السلام عليكم، أريد SalonPOS لصالوني. بلدي واسم صالوني:",
+countries:[
+["ماليزيا","كوالالمبور","نقدًا · بطاقة · DuitNow · تحويل بنكي","تحريري سبا نباتي · مريمية وذهبي"],
+["بروناي","بندر سري بكاوان","نقدًا · بطاقة · تحويل بنكي","استوديو زجاجي ناعم · برقوقي ووردي"],
+["السعودية","الرياض","نقدًا · بطاقة (مدى) · Apple Pay · تحويل بنكي","فخامة داكنة · فحمي وبرونزي"],
+["الإمارات","دبي","نقدًا · بطاقة · Apple Pay · تحويل بنكي","تقنية مالية أنيقة · كحلي وشمبين"],
+["الكويت","مدينة الكويت","نقدًا · بطاقة (KNET) · تحويل بنكي","دفتر كلاسيكي · عنابي ولؤلؤي"],
+["المملكة المتحدة","لندن","بطاقة · Apple Pay · Google Pay · نقدًا","بساطة سريرية نظيفة · مخضرّ وأبيض · شامل VAT"],
+["ألمانيا","برلين","بطاقة · Apple Pay · Google Pay · نقدًا","شبكة باوهاوس · أحمر وأصفر وأسود · شامل MwSt."],
+["فرنسا","باريس","بطاقة · Apple Pay · Google Pay · نقدًا","أتيليه باريسي · كوبالت وعاجي · شامل TVA"],
+["إسبانيا","مدريد","بطاقة · Apple Pay · Google Pay · نقدًا","متوسطي دافئ · طيني ورملي · شامل IVA"],
+["إيطاليا","ميلانو","بطاقة · Apple Pay · Google Pay · نقدًا","خط كلاسيكي أنيق · إسبريسو وذهبي · شامل IVA"]]},
+de:{dir:"ltr",langLabel:"Sprache",
+title:"SalonPOS von Riyadreacts — Verkaufssoftware für Salons",
+meta:"Verkäufe, Pakete und Mitarbeiterprovision Ihres Salons — auf einem einfachen Bildschirm. Sehen Sie die Versionen für Malaysia, Brunei, Saudi-Arabien, die VAE, Kuwait, Großbritannien, Deutschland, Frankreich, Spanien und Italien — Ihre Währung, Ihre Zahlungsarten.",
+headerCta:"Ihr Land ansehen",eyebrow:"Verkaufssoftware für Salons · Zehn Länder",
+h1:"Verkäufe, Pakete und Mitarbeiterprovision Ihres Salons — auf einem einfachen Bildschirm.",
+lead:"Tippen Sie eine Leistung an, die Rechnung erstellt sich selbst, und der Tag schließt mit bereits getrenntem Bargeld und Karte.",
+heroCta1:"In Ihrem Land ansehen",heroCta2:"Per WhatsApp schreiben",
+heroAlt:"SalonPOS-Dashboard auf einem Handy für einen Salon in Kuala Lumpur",
+painH2:"Kommt Ihnen das bekannt vor?",painSub:"Drei Probleme, die fast jede Saloninhaberin kennt.",
+pain1h:"Das Notizbuch stimmt nie",pain1p:"Verkäufe ins Buch geschrieben, Summen von Hand addiert — und am Monatsende kann niemand sagen, welche Leistung wirklich Geld gebracht hat.",
+pain2h:"Paketsitzungen werden vergessen",pain2p:"Eine Kundin hat sechs Gesichtsbehandlungen bezahlt. Wie viele sind noch übrig? Wie viel ist noch offen? Lebt die Antwort nur im Gedächtnis, ist sie eines Tages falsch.",
+pain3h:"Bargeld stimmt beim Abschluss nicht",pain3p:"Bargeld, Karte und Überweisungen den ganzen Tag vermischt — dann fehlt Geld in der Kasse und niemand weiß, warum.",
+countriesH2:"In Ihrem Land ausprobieren",
+countriesSub:"Zehn Länder — jedes mit eigenem Design, der Währung und den Zahlungsarten des Landes. Die Version Ihres Salons ist auf Ihre Marke abgestimmt, nicht von einer Vorlage kopiert. Salon­namen und Preise zeigen einen Salontag — tippen Sie einfach herum.",
+openBtn:"{c} öffnen",cardAlt:"SalonPOS-Dashboard {c}",
+howH2:"So funktioniert es",howSub:"Kein Schulungshandbuch. Wer tippen kann, kann abrechnen.",
+how1h:"Leistung antippen",how1p:"Haarschnitt, Farbe, Brautpaket — ein Tippen legt es auf die Rechnung. Menge und Rabatt ebenfalls per Tipp.",
+how2h:"Die Rechnung erstellt sich selbst",how2p:"Die Summe aktualisiert sich live in Ihrer Währung. Bargeld, Karte oder Ihre lokale Zahlungsart wählen und abschließen.",
+how3h:"Beleg + Tagesabschluss, erledigt",how3p:"Die Kundin erhält einen sauberen Beleg, und die Bargeld-/Kartenaufteilung des Tages wartet schon beim Abschluss.",
+featH2:"Was drinsteckt",featSub:"Gebaut rund um den echten Ablauf eines Salontags.",
+f1h:"Kassenrechnung",f1p:"Leistungen, Menge, Rabatt, Zahlungsart, Beleg.",
+f2h:"Pakete & offene Beträge",f2p:"Übrige Sitzungen und offene Beträge, pro Kundin.",
+f3h:"Mitarbeiterprovision",f3p:"Provision entsteht aus jeder Rechnung automatisch.",
+f4h:"Termine",f4p:"Kundin wählt einen Termin; Sie bestätigen per WhatsApp oder Telefon.",
+f5h:"Tagesabschluss",f5p:"Bargeld, Karte und Überweisungen getrennt, bevor Sie zählen.",
+f6h:"Berichte",f6p:"Tages-, Wochen- und Monatsumsatz auf einen Blick.",
+f7h:"Datenexport",f7p:"Laden Sie Ihre Daten herunter — sie bleiben Ihre.",
+f8h:"Inhaber- / Mitarbeiter-Login",f8p:"Mitarbeiter sehen ihre Arbeit; die Inhaberin sieht alles.",
+videoH2:"Eine Rechnung entsteht",videoSub:"Die Malaysia-Version in Aktion — vom Antippen der Leistung bis zum Beleg, unter 30 Sekunden.",
+videoAria:"SalonPOS Malaysia-Version: vom Antippen der Leistung bis zum Beleg",
+faqH2:"Fragen von Saloninhaberinnen",
+q1:"Nutzt es die Währung und Zahlungsarten meines Landes?",
+a1:"Ja — dafür gibt es zehn Länderversionen. Malaysia läuft in RM mit DuitNow, Saudi-Arabien in SAR mit mada und Apple Pay, Kuwait in KWD mit KNET, Großbritannien in £ mit VAT auf dem Beleg, Deutschland, Frankreich, Spanien und Italien in € mit MwSt./TVA/IVA in jedem Preis enthalten, und so weiter. Ihr Salon bekommt Ihre Währung, Ihre Leistungen und Ihre Preise.",
+q2:"Wem gehören die Daten meines Salons?",
+a2:"Ihnen. Kunden-, Paket- und Verkaufsdaten gehören Ihrem Salon, und Sie können sie exportieren. Inhaber- und Mitarbeiter-Login sind getrennt, Mitarbeiter sehen nur, was sie brauchen.",
+q3:"Können meine Mitarbeiter es nutzen, ohne alles zu sehen?",
+a3:"Ja. Mitarbeiter arbeiten mit Rechnungen und Terminen; Berichte, Provisions­summen und Tagesabschluss bleiben beim Inhaber-Login.",
+q4:"Verbindet es sich mit meiner Website und nimmt Zahlungen automatisch an?",
+a4:"Es kann neben Ihrer Website laufen, und Termine sind einfach: Die Kundin wählt einen Termin und Ihr Salon bestätigt per WhatsApp oder Telefon. Karten- und Wallet-Zahlungen werden in SalonPOS erfasst; die Zahlung selbst läuft über Ihr eigenes Terminal oder Konto — keine Überraschungen, kein zusätzliches Gateway.",
+q5:"Was kostet es?",
+a5:"Schreiben Sie mir Ihr Land und Ihren Salonnamen, und ich sende Ihnen die Details für Ihren Salon — die Einrichtung wird für Sie erledigt, mit Ihren Leistungen und Preisen geladen.",
+builtAlt:"Riyad Hossain, Gründer von Riyadreacts",builtH:"Gebaut von Riyad — Riyadreacts",
+builtP:"Ich baue Websites und einfache Software für Salons und Spas. SalonPOS wird persönlich für Ihren Salon eingerichtet — Ihre Leistungen, Ihre Preise, Ihre Währung.",
+finalH2:"Das für Ihren Salon?",finalP:"Schreiben Sie mir Ihr Land und Ihren Salonnamen. Ich antworte mit dem nächsten Schritt für Ihren Salon.",
+finalWa:"Per WhatsApp schreiben",emailBtn:"E-Mail",
+footer:"© Riyadreacts · SalonPOS von Riyadreacts. Salon­namen und Preise zeigen einen Salontag in jedem Land. RIYADREACTS",
+waText:"Hallo, ich möchte SalonPOS für meinen Salon.",waFull:"Hallo, ich möchte SalonPOS für meinen Salon. Mein Land und mein Salonname:",
+countries:[
+["Malaysia","Kuala Lumpur","Bargeld · Karte · DuitNow · Überweisung","Botanisches Spa-Editorial · Salbei & Gold"],
+["Brunei","Bandar Seri Begawan","Bargeld · Karte · Überweisung","Weiches Glasstudio · Pflaume & Rosa"],
+["Saudi-Arabien","Riad","Bargeld · Karte (mada) · Apple Pay · Überweisung","Dunkler Luxus · Anthrazit & Bronze"],
+["VAE","Dubai","Bargeld · Karte · Apple Pay · Überweisung","Fintech elegant · Marine & Champagner"],
+["Kuwait","Kuwait-Stadt","Bargeld · Karte (KNET) · Überweisung","Klassisches Hauptbuch · Bordeaux & Perle"],
+["Vereinigtes Königreich","London","Karte · Apple Pay · Google Pay · Bargeld","Klinisch-minimal · Petrol & Weiß · inkl. VAT"],
+["Deutschland","Berlin","Karte · Apple Pay · Google Pay · Bargeld","Bauhaus-Raster · Rot, Gelb & Schwarz · inkl. MwSt."],
+["Frankreich","Paris","Karte · Apple Pay · Google Pay · Bargeld","Pariser Atelier · Kobalt & Elfenbein · inkl. TVA"],
+["Spanien","Madrid","Karte · Apple Pay · Google Pay · Bargeld","Warmes Mittelmeer · Terracotta & Sand · inkl. IVA"],
+["Italien","Mailand","Karte · Apple Pay · Google Pay · Bargeld","Elegante Serifen · Espresso & Gold · inkl. IVA"]]},
+fr:{dir:"ltr",langLabel:"Langue",
+title:"SalonPOS par Riyadreacts — Logiciel de vente pour salons",
+meta:"Les ventes, forfaits et commissions du personnel de votre salon — sur un seul écran simple. Découvrez les versions Malaisie, Brunei, Arabie saoudite, Émirats arabes unis, Koweït, Royaume-Uni, Allemagne, France, Espagne et Italie — votre monnaie, vos moyens de paiement.",
+headerCta:"Voir votre pays",eyebrow:"Logiciel de vente pour salons · Dix pays",
+h1:"Les ventes, forfaits et commissions du personnel de votre salon — sur un seul écran simple.",
+lead:"Touchez un soin, la facture se construit toute seule, et la journée se clôture avec espèces et carte déjà séparées.",
+heroCta1:"Le voir dans votre pays",heroCta2:"Écrire sur WhatsApp",
+heroAlt:"Tableau de bord SalonPOS sur un téléphone pour un salon à Kuala Lumpur",
+painH2:"Ça vous parle ?",painSub:"Trois problèmes que presque toutes les propriétaires de salon connaissent.",
+pain1h:"Le cahier ne tombe jamais juste",pain1p:"Ventes écrites dans un cahier, totaux additionnés à la main — et en fin de mois, personne ne peut dire quel soin a vraiment rapporté de l'argent.",
+pain2h:"Les séances de forfait s'oublient",pain2p:"Une cliente a payé six soins du visage. Combien en reste-t-il ? Combien doit-elle encore ? Si la réponse ne vit que dans la mémoire, elle sera fausse un jour.",
+pain3h:"Les espèces ne correspondent pas à la clôture",pain3p:"Espèces, carte et virements mélangés toute la journée — puis il manque de l'argent dans la caisse et personne ne sait pourquoi.",
+countriesH2:"Essayez-le dans votre pays",
+countriesSub:"Dix pays — chacun avec son propre design, la monnaie et les moyens de paiement du pays. La version de votre salon est stylée pour votre marque, pas copiée d'un modèle. Les noms de salons et prix montrés illustrent une journée de salon — touchez librement.",
+openBtn:"Ouvrir : {c}",cardAlt:"Tableau de bord SalonPOS {c}",
+howH2:"Comment ça marche",howSub:"Pas de manuel de formation. Si vous savez toucher, vous savez facturer.",
+how1h:"Touchez le soin",how1p:"Coupe, couleur, forfait mariée — un toucher l'ajoute à la facture. Quantité et remise, un toucher aussi.",
+how2h:"La facture se construit toute seule",how2p:"Le total se met à jour en direct dans votre monnaie. Choisissez espèces, carte ou votre moyen de paiement local et encaissez.",
+how3h:"Reçu + clôture, terminé",how3p:"La cliente reçoit un reçu propre, et la répartition espèces/carte du jour vous attend déjà à la clôture.",
+featH2:"Ce qu'il contient",featSub:"Conçu autour du déroulement réel d'une journée de salon.",
+f1h:"Facture de caisse",f1p:"Soins, quantité, remise, moyen de paiement, reçu.",
+f2h:"Forfaits et soldes dus",f2p:"Séances restantes et montants dus, par cliente.",
+f3h:"Commissions du personnel",f3p:"La commission se construit automatiquement à chaque facture.",
+f4h:"Rendez-vous",f4p:"La cliente choisit un créneau ; vous confirmez par WhatsApp ou téléphone.",
+f5h:"Clôture quotidienne",f5p:"Espèces, carte et virements séparés avant de compter.",
+f6h:"Rapports",f6p:"Ventes du jour, de la semaine et du mois en un coup d'œil.",
+f7h:"Export des données",f7p:"Téléchargez vos données — elles restent à vous.",
+f8h:"Connexion propriétaire / équipe",f8p:"L'équipe voit son travail ; la propriétaire voit tout.",
+videoH2:"Voyez une facture se faire",videoSub:"La version Malaisie en action — du toucher du soin au reçu, en moins de 30 secondes.",
+videoAria:"Version SalonPOS Malaisie : du toucher du soin au reçu",
+faqH2:"Questions des propriétaires de salon",
+q1:"Utilisera-t-il la monnaie et les moyens de paiement de mon pays ?",
+a1:"Oui — c'est pour cela qu'il existe dix versions pays. La Malaisie fonctionne en RM avec DuitNow, l'Arabie saoudite en SAR avec mada et Apple Pay, le Koweït en KWD avec KNET, le Royaume-Uni en £ avec la VAT sur le reçu, l'Allemagne, la France, l'Espagne et l'Italie en € avec MwSt./TVA/IVA incluse dans chaque prix, et ainsi de suite. Votre salon reçoit votre monnaie, vos soins et vos prix.",
+q2:"Qui garde les données de mon salon ?",
+a2:"Vous. Les dossiers clientes, forfaits et ventes appartiennent à votre salon, et vous pouvez les exporter. Les connexions propriétaire et équipe sont séparées, l'équipe ne voit que ce dont elle a besoin.",
+q3:"Mon équipe peut-elle l'utiliser sans tout voir ?",
+a3:"Oui. L'équipe travaille avec les factures et les rendez-vous ; les rapports, les totaux de commissions et la clôture restent avec la connexion propriétaire.",
+q4:"Se connecte-t-il à mon site web et encaisse-t-il automatiquement ?",
+a4:"Il peut fonctionner à côté de votre site web, et les rendez-vous sont simples : la cliente choisit un créneau et votre salon confirme par WhatsApp ou téléphone. Les paiements par carte et portefeuille sont enregistrés dans SalonPOS ; l'encaissement reste sur votre propre terminal ou compte — pas de surprises, pas de passerelle supplémentaire.",
+q5:"Combien ça coûte ?",
+a5:"Envoyez-moi votre pays et le nom de votre salon et je vous enverrai les détails pour votre salon — l'installation est faite pour vous, avec vos soins et vos prix chargés.",
+builtAlt:"Riyad Hossain, fondateur de Riyadreacts",builtH:"Créé par Riyad — Riyadreacts",
+builtP:"Je crée des sites web et des logiciels simples pour salons et spas. SalonPOS est installé personnellement pour votre salon — vos soins, vos prix, votre monnaie.",
+finalH2:"Vous le voulez pour votre salon ?",finalP:"Envoyez-moi votre pays et le nom de votre salon. Je répondrai avec la prochaine étape pour votre salon.",
+finalWa:"Écrivez-moi sur WhatsApp",emailBtn:"E-mail",
+footer:"© Riyadreacts · SalonPOS par Riyadreacts. Les noms de salons et prix montrés illustrent une journée de salon dans chaque pays. RIYADREACTS",
+waText:"Bonjour, je veux SalonPOS pour mon salon.",waFull:"Bonjour, je veux SalonPOS pour mon salon. Mon pays et le nom de mon salon :",
+countries:[
+["Malaisie","Kuala Lumpur","Espèces · Carte · DuitNow · Virement","Éditorial spa botanique · sauge et or"],
+["Brunei","Bandar Seri Begawan","Espèces · Carte · Virement","Studio verre doux · prune et rose poudré"],
+["Arabie saoudite","Riyad","Espèces · Carte (mada) · Apple Pay · Virement","Luxe sombre · charbon et bronze"],
+["Émirats arabes unis","Dubaï","Espèces · Carte · Apple Pay · Virement","Fintech épurée · marine et champagne"],
+["Koweït","Koweït","Espèces · Carte (KNET) · Virement","Grand livre classique · bordeaux et perle"],
+["Royaume-Uni","Londres","Carte · Apple Pay · Google Pay · Espèces","Minimal clinique propre · sarcelle et blanc · VAT incluse"],
+["Allemagne","Berlin","Carte · Apple Pay · Google Pay · Espèces","Grille Bauhaus · rouge, jaune et noir · MwSt. incluse"],
+["France","Paris","Carte · Apple Pay · Google Pay · Espèces","Atelier parisien · cobalt et ivoire · TVA incluse"],
+["Espagne","Madrid","Carte · Apple Pay · Google Pay · Espèces","Méditerranée chaleureuse · terracotta et sable · IVA incluse"],
+["Italie","Milan","Carte · Apple Pay · Google Pay · Espèces","Serif élégant · espresso et or · IVA incluse"]]},
+es:{dir:"ltr",langLabel:"Idioma",
+title:"SalonPOS de Riyadreacts — Software de ventas para salones",
+meta:"Las ventas, bonos y comisiones del equipo de tu salón — en una sola pantalla sencilla. Mira las versiones de Malasia, Brunéi, Arabia Saudita, Emiratos Árabes Unidos, Kuwait, Reino Unido, Alemania, Francia, España e Italia — tu moneda, tus métodos de pago.",
+headerCta:"Ver tu país",eyebrow:"Software de ventas para salones · Diez países",
+h1:"Las ventas, bonos y comisiones del equipo de tu salón — en una sola pantalla sencilla.",
+lead:"Toca un servicio, la factura se crea sola y el día cierra con efectivo y tarjeta ya separados.",
+heroCta1:"Verlo en tu país",heroCta2:"Escribir por WhatsApp",
+heroAlt:"Panel de SalonPOS en un teléfono para un salón en Kuala Lumpur",
+painH2:"¿Te suena familiar?",painSub:"Tres problemas que conoce casi toda dueña de salón.",
+pain1h:"La libreta nunca cuadra",pain1p:"Ventas escritas en una libreta, totales sumados a mano — y a fin de mes nadie puede decir qué servicio dio dinero de verdad.",
+pain2h:"Las sesiones del bono se olvidan",pain2p:"Una clienta pagó seis tratamientos faciales. ¿Cuántos quedan? ¿Cuánto debe todavía? Si la respuesta vive solo en la memoria, un día estará mal.",
+pain3h:"El efectivo no cuadra al cerrar",pain3p:"Efectivo, tarjeta y transferencias mezclados todo el día — luego falta dinero en la caja y nadie sabe por qué.",
+countriesH2:"Pruébalo en tu país",
+countriesSub:"Diez países — cada uno con su propio diseño, la moneda y los métodos de pago de ese país. La versión de tu salón tiene el estilo de tu marca, no está copiada de una plantilla. Los nombres de salones y precios mostrados ilustran un día de salón — toca y explora.",
+openBtn:"Abrir {c}",cardAlt:"Panel de SalonPOS {c}",
+howH2:"Cómo funciona",howSub:"Sin manual de formación. Si sabes tocar, sabes facturar.",
+how1h:"Toca el servicio",how1p:"Corte, color, bono de novia — un toque lo añade a la factura. Cantidad y descuento también con un toque.",
+how2h:"La factura se crea sola",how2p:"El total se actualiza en vivo en tu moneda. Elige efectivo, tarjeta o tu método de pago local y cobra.",
+how3h:"Recibo + cierre, listo",how3p:"La clienta recibe un recibo limpio y la separación efectivo/tarjeta del día ya te espera al cerrar.",
+featH2:"Qué incluye",featSub:"Creado alrededor de cómo transcurre de verdad un día de salón.",
+f1h:"Factura de caja",f1p:"Servicios, cantidad, descuento, método de pago, recibo.",
+f2h:"Bonos y saldos",f2p:"Sesiones restantes y saldos pendientes, por clienta.",
+f3h:"Comisiones del equipo",f3p:"La comisión se genera automáticamente de cada factura.",
+f4h:"Citas",f4p:"La clienta elige un hueco; tú confirmas por WhatsApp o teléfono.",
+f5h:"Cierre diario",f5p:"Efectivo, tarjeta y transferencias separados antes de contar.",
+f6h:"Informes",f6p:"Ventas del día, la semana y el mes de un vistazo.",
+f7h:"Exportar datos",f7p:"Descarga tus datos — siguen siendo tuyos.",
+f8h:"Acceso dueña / equipo",f8p:"El equipo ve su trabajo; la dueña lo ve todo.",
+videoH2:"Mira cómo se hace una factura",videoSub:"La versión de Malasia en acción — del toque del servicio al recibo, en menos de 30 segundos.",
+videoAria:"Versión SalonPOS de Malasia: del toque del servicio al recibo",
+faqH2:"Preguntas de dueñas de salón",
+q1:"¿Usará la moneda y los métodos de pago de mi país?",
+a1:"Sí — por eso hay diez versiones por país. Malasia funciona en RM con DuitNow, Arabia Saudita en SAR con mada y Apple Pay, Kuwait en KWD con KNET, Reino Unido en £ con VAT en el recibo, Alemania, Francia, España e Italia en € con MwSt./TVA/IVA incluido en cada precio, y así sucesivamente. Tu salón recibe tu moneda, tus servicios y tus precios.",
+q2:"¿Quién guarda los datos de mi salón?",
+a2:"Tú. Los registros de clientas, bonos y ventas pertenecen a tu salón y puedes exportarlos. Los accesos de dueña y equipo son separados, así el equipo solo ve lo que necesita.",
+q3:"¿Puede mi equipo usarlo sin verlo todo?",
+a3:"Sí. El equipo trabaja con facturas y citas; los informes, los totales de comisiones y el cierre quedan con el acceso de la dueña.",
+q4:"¿Se conecta con mi web y cobra automáticamente?",
+a4:"Puede funcionar junto a tu web, y las citas son sencillas: la clienta elige un hueco y tu salón confirma por WhatsApp o teléfono. Los pagos con tarjeta y monedero se registran en SalonPOS; el cobro sigue en tu propio terminal o cuenta — sin sorpresas, sin pasarela extra.",
+q5:"¿Cuánto cuesta?",
+a5:"Escríbeme tu país y el nombre de tu salón y te enviaré los detalles para tu salón — la instalación se hace por ti, con tus servicios y precios cargados.",
+builtAlt:"Riyad Hossain, fundador de Riyadreacts",builtH:"Creado por Riyad — Riyadreacts",
+builtP:"Creo webs y software sencillo para salones y spas. SalonPOS se instala personalmente para tu salón — tus servicios, tus precios, tu moneda.",
+finalH2:"¿Lo quieres para tu salón?",finalP:"Escríbeme tu país y el nombre de tu salón. Te responderé con el siguiente paso para tu salón.",
+finalWa:"Escríbeme por WhatsApp",emailBtn:"Correo",
+footer:"© Riyadreacts · SalonPOS de Riyadreacts. Los nombres de salones y precios mostrados ilustran un día de salón en cada país. RIYADREACTS",
+waText:"Hola, quiero SalonPOS para mi salón.",waFull:"Hola, quiero SalonPOS para mi salón. Mi país y el nombre de mi salón:",
+countries:[
+["Malasia","Kuala Lumpur","Efectivo · Tarjeta · DuitNow · Transferencia","Editorial spa botánico · salvia y dorado"],
+["Brunéi","Bandar Seri Begawan","Efectivo · Tarjeta · Transferencia","Estudio cristal suave · ciruela y rosa"],
+["Arabia Saudita","Riad","Efectivo · Tarjeta (mada) · Apple Pay · Transferencia","Lujo oscuro · carbón y bronce"],
+["Emiratos Árabes Unidos","Dubái","Efectivo · Tarjeta · Apple Pay · Transferencia","Fintech elegante · marino y champán"],
+["Kuwait","Ciudad de Kuwait","Efectivo · Tarjeta (KNET) · Transferencia","Libro clásico · burdeos y perla"],
+["Reino Unido","Londres","Tarjeta · Apple Pay · Google Pay · Efectivo","Minimal clínico limpio · verde azulado y blanco · VAT incluido"],
+["Alemania","Berlín","Tarjeta · Apple Pay · Google Pay · Efectivo","Cuadrícula Bauhaus · rojo, amarillo y negro · MwSt. incluido"],
+["Francia","París","Tarjeta · Apple Pay · Google Pay · Efectivo","Atelier parisino · cobalto y marfil · TVA incluido"],
+["España","Madrid","Tarjeta · Apple Pay · Google Pay · Efectivo","Mediterráneo cálido · terracota y arena · IVA incluido"],
+["Italia","Milán","Tarjeta · Apple Pay · Google Pay · Efectivo","Serif elegante · espresso y dorado · IVA incluido"]]},
+it:{dir:"ltr",langLabel:"Lingua",
+title:"SalonPOS di Riyadreacts — Software di vendita per saloni",
+meta:"Vendite, pacchetti e provvigioni del personale del tuo salone — in un'unica schermata semplice. Guarda le versioni di Malesia, Brunei, Arabia Saudita, Emirati Arabi Uniti, Kuwait, Regno Unito, Germania, Francia, Spagna e Italia — la tua valuta, i tuoi metodi di pagamento.",
+headerCta:"Vedi il tuo paese",eyebrow:"Software di vendita per saloni · Dieci paesi",
+h1:"Vendite, pacchetti e provvigioni del personale del tuo salone — in un'unica schermata semplice.",
+lead:"Tocca un servizio, la fattura si crea da sola e la giornata si chiude con contanti e carta già separati.",
+heroCta1:"Guardalo nel tuo paese",heroCta2:"Scrivi su WhatsApp",
+heroAlt:"Dashboard SalonPOS su un telefono per un salone a Kuala Lumpur",
+painH2:"Ti suona familiare?",painSub:"Tre problemi che conosce quasi ogni titolare di salone.",
+pain1h:"Il quaderno non torna mai",pain1p:"Vendite scritte su un quaderno, totali sommati a mano — e a fine mese nessuno sa dire quale servizio ha davvero fatto guadagnare.",
+pain2h:"Le sedute dei pacchetti si dimenticano",pain2p:"Una cliente ha pagato sei trattamenti viso. Quanti ne restano? Quanto deve ancora? Se la risposta vive solo nella memoria, un giorno sarà sbagliata.",
+pain3h:"I contanti non tornano alla chiusura",pain3p:"Contanti, carta e bonifici mescolati tutto il giorno — poi mancano soldi in cassa e nessuno sa perché.",
+countriesH2:"Provalo nel tuo paese",
+countriesSub:"Dieci paesi — ognuno con il suo design, la valuta e i metodi di pagamento di quel paese. La versione del tuo salone è in stile con il tuo marchio, non copiata da un modello. Nomi dei saloni e prezzi mostrati illustrano una giornata in salone — tocca e esplora.",
+openBtn:"Apri {c}",cardAlt:"Dashboard SalonPOS {c}",
+howH2:"Come funziona",howSub:"Nessun manuale di formazione. Se sai toccare, sai fatturare.",
+how1h:"Tocca il servizio",how1p:"Taglio, colore, pacchetto sposa — un tocco lo aggiunge alla fattura. Quantità e sconto, un tocco anche loro.",
+how2h:"La fattura si crea da sola",how2p:"Il totale si aggiorna in tempo reale nella tua valuta. Scegli contanti, carta o il tuo metodo di pagamento locale e incassa.",
+how3h:"Ricevuta + chiusura, fatto",how3p:"La cliente riceve una ricevuta pulita e la divisione contanti/carta della giornata ti aspetta già alla chiusura.",
+featH2:"Cosa contiene",featSub:"Costruito intorno a come scorre davvero una giornata in salone.",
+f1h:"Fattura di cassa",f1p:"Servizi, quantità, sconto, metodo di pagamento, ricevuta.",
+f2h:"Pacchetti e saldi",f2p:"Sedute restanti e saldi da pagare, per cliente.",
+f3h:"Provvigioni del personale",f3p:"La provvigione si genera automaticamente da ogni fattura.",
+f4h:"Appuntamenti",f4p:"La cliente sceglie un orario; tu confermi via WhatsApp o telefono.",
+f5h:"Chiusura giornaliera",f5p:"Contanti, carta e bonifici separati prima di contare.",
+f6h:"Report",f6p:"Vendite di giorno, settimana e mese in un colpo d'occhio.",
+f7h:"Esportazione dati",f7p:"Scarica i tuoi dati — restano tuoi.",
+f8h:"Accesso titolare / personale",f8p:"Il personale vede il suo lavoro; la titolare vede tutto.",
+videoH2:"Guarda una fattura nascere",videoSub:"La versione Malesia in azione — dal tocco del servizio alla ricevuta, in meno di 30 secondi.",
+videoAria:"Versione SalonPOS Malesia: dal tocco del servizio alla ricevuta",
+faqH2:"Domande delle titolari di salone",
+q1:"Userà la valuta e i metodi di pagamento del mio paese?",
+a1:"Sì — per questo esistono dieci versioni per paese. La Malesia funziona in RM con DuitNow, l'Arabia Saudita in SAR con mada e Apple Pay, il Kuwait in KWD con KNET, il Regno Unito in £ con VAT sulla ricevuta, Germania, Francia, Spagna e Italia in € con MwSt./TVA/IVA inclusa in ogni prezzo, e così via. Il tuo salone riceve la tua valuta, i tuoi servizi e i tuoi prezzi.",
+q2:"Chi custodisce i dati del mio salone?",
+a2:"Tu. I dati di clienti, pacchetti e vendite appartengono al tuo salone e puoi esportarli. Gli accessi titolare e personale sono separati, così il personale vede solo ciò che gli serve.",
+q3:"Il mio personale può usarlo senza vedere tutto?",
+a3:"Sì. Il personale lavora con fatture e appuntamenti; report, totali delle provvigioni e chiusura restano con l'accesso della titolare.",
+q4:"Si collega al mio sito e incassa automaticamente?",
+a4:"Può funzionare accanto al tuo sito, e gli appuntamenti sono semplici: la cliente sceglie un orario e il tuo salone conferma via WhatsApp o telefono. I pagamenti con carta e wallet vengono registrati in SalonPOS; l'incasso resta sul tuo terminale o conto — nessuna sorpresa, nessun gateway extra.",
+q5:"Quanto costa?",
+a5:"Scrivimi il tuo paese e il nome del tuo salone e ti invierò i dettagli per il tuo salone — l'installazione è fatta per te, con i tuoi servizi e prezzi caricati.",
+builtAlt:"Riyad Hossain, fondatore di Riyadreacts",builtH:"Creato da Riyad — Riyadreacts",
+builtP:"Creo siti web e software semplice per saloni e spa. SalonPOS viene installato personalmente per il tuo salone — i tuoi servizi, i tuoi prezzi, la tua valuta.",
+finalH2:"Lo vuoi per il tuo salone?",finalP:"Scrivimi il tuo paese e il nome del tuo salone. Ti risponderò con il prossimo passo per il tuo salone.",
+finalWa:"Scrivimi su WhatsApp",emailBtn:"Email",
+footer:"© Riyadreacts · SalonPOS di Riyadreacts. Nomi dei saloni e prezzi mostrati illustrano una giornata in salone in ogni paese. RIYADREACTS",
+waText:"Buongiorno, voglio SalonPOS per il mio salone.",waFull:"Buongiorno, voglio SalonPOS per il mio salone. Il mio paese e il nome del mio salone:",
+countries:[
+["Malesia","Kuala Lumpur","Contanti · Carta · DuitNow · Bonifico","Editoriale spa botanica · salvia e oro"],
+["Brunei","Bandar Seri Begawan","Contanti · Carta · Bonifico","Studio vetro morbido · prugna e rosa"],
+["Arabia Saudita","Riad","Contanti · Carta (mada) · Apple Pay · Bonifico","Lusso scuro · carbone e bronzo"],
+["Emirati Arabi Uniti","Dubai","Contanti · Carta · Apple Pay · Bonifico","Fintech elegante · blu notte e champagne"],
+["Kuwait","Città del Kuwait","Contanti · Carta (KNET) · Bonifico","Registro classico · bordeaux e perla"],
+["Regno Unito","Londra","Carta · Apple Pay · Google Pay · Contanti","Minimal clinico pulito · verde acqua e bianco · VAT inclusa"],
+["Germania","Berlino","Carta · Apple Pay · Google Pay · Contanti","Griglia Bauhaus · rosso, giallo e nero · MwSt. inclusa"],
+["Francia","Parigi","Carta · Apple Pay · Google Pay · Contanti","Atelier parigino · cobalto e avorio · TVA inclusa"],
+["Spagna","Madrid","Carta · Apple Pay · Google Pay · Contanti","Mediterraneo caldo · terracotta e sabbia · IVA inclusa"],
+["Italia","Milano","Carta · Apple Pay · Google Pay · Contanti","Serif elegante · espresso e oro · IVA inclusa"]]}
+};
+function detectLang(){
+  try{
+    var p=new URLSearchParams(location.search).get("lang");
+    if(p&&LANGS.indexOf(p.toLowerCase())>-1)return p.toLowerCase();
+  }catch(e){}
+  try{
+    var s=localStorage.getItem("salonpos-lang");
+    if(s&&LANGS.indexOf(s)>-1)return s;
+  }catch(e){}
+  var navs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"en"];
+  for(var i=0;i<navs.length;i++){
+    var code=String(navs[i]||"").toLowerCase().split("-")[0];
+    if(code==="id")code="ms";
+    if(LANGS.indexOf(code)>-1)return code;
+  }
+  return "en";
+}
+function applyLang(lang,save){
+  if(LANGS.indexOf(lang)<0)lang="en";
+  var t=I18N[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=t.dir;
+  document.title=t.title;
+  var meta=document.querySelector('meta[name="description"]');
+  if(meta)meta.setAttribute("content",t.meta);
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");
+    if(t[k]!=null)el.textContent=t[k];
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function(el){
+    var k=el.getAttribute("data-i18n-alt");
+    if(t[k]!=null)el.setAttribute("alt",t[k]);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+    var k=el.getAttribute("data-i18n-aria");
+    if(t[k]!=null)el.setAttribute("aria-label",t[k]);
+  });
+  document.querySelectorAll("[data-wa]").forEach(function(el){
+    var full=el.getAttribute("data-wa")==="full";
+    el.href="https://wa.me/8801964794131?text="+encodeURIComponent(full?t.waFull:t.waText);
+  });
+  var sw=document.getElementById("langSwitch");
+  if(sw)sw.setAttribute("aria-label",t.langLabel);
+  document.querySelectorAll(".langbtn").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false");
+  });
+  var activeBtn=document.querySelector('.langbtn[data-lang="'+lang+'"]');
+  if(sw&&activeBtn){
+    var target=activeBtn.offsetLeft-(sw.clientWidth-activeBtn.offsetWidth)/2;
+    sw.scrollLeft=Math.max(0,Math.min(target,sw.scrollWidth-sw.clientWidth));
+  }
+  document.getElementById("countryCards").innerHTML=COUNTRY_BASE.map(function(b,i){
+    var c=t.countries[i];
+    return '<article class="country"><img src="'+b.img+'" alt="'+t.cardAlt.replace("{c}",c[0])+'">'
+      +'<div class="in"><h3 style="font-size:21px">'+c[0]+'</h3>'
+      +'<p style="color:var(--muted);font-size:14px;margin-top:4px">'+c[1]+'<br><b style="color:var(--ink)">'+c[3]+'</b></p>'
+      +'<div class="chips"><span class="chip">'+b.cur+'</span><span class="chip">'+c[2]+'</span></div>'
+      +'<a class="btn" href="'+b.href+'">'+t.openBtn.replace("{c}",c[0])+'</a></div></article>';
+  }).join("");
+  if(save){try{localStorage.setItem("salonpos-lang",lang);}catch(e){}}
+}
+document.querySelectorAll(".langbtn").forEach(function(b){
+  b.addEventListener("click",function(){
+    var lang=b.getAttribute("data-lang");
+    applyLang(lang,true);
+    try{
+      var u=new URL(location.href);
+      u.searchParams.set("lang",lang);
+      history.replaceState(null,"",u.pathname+u.search+u.hash);
+    }catch(e){}
+  });
+});
+applyLang(detectLang(),false);
 </script>
 </body></html>
